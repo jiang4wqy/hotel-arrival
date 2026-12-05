@@ -1,0 +1,78 @@
+#dimension-panel .mix-title {
+  margin: 0;
+  font: 500 clamp(1.65rem, 2.25vw, 2.15rem)/1.1 var(--serif);
+  color: var(--forest-dark);
+}
+.mix-scope, .mix-footnote, .mix-count, .mix-outcome {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.mix-scope { margin: .45rem 0 1rem; }
+.mix-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--cream);
+}
+.mix-option { position: relative; cursor: pointer; }
+.mix-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: .35rem .72rem;
+  border-radius: 3px;
+  font: 550 .8rem/1.3 var(--sans);
+  color: var(--forest);
+}
+.mix-option:hover span { background: var(--paper); }
+.mix-option input:checked + span { background: var(--forest); color: var(--paper); }
+.mix-option input:focus-visible + span { outline: 2px solid var(--brass); outline-offset: 2px; }
+.mix-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#dimension-panel .mix-question {
+  margin: 1.25rem 0 .7rem;
+  color: var(--ink);
+  font: 550 .98rem/1.4 var(--sans);
+  letter-spacing: 0;
+}
+.mix-chart { list-style: none; padding: 0; margin: 0; }
+.mix-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: .25rem .75rem;
+  padding: .45rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.mix-group { color: var(--ink); font: 550 .89rem/1.4 var(--sans); }
+.mix-value { min-width: 3.75rem; color: var(--forest); font: 650 .91rem/1.3 var(--sans); text-align: right; }
+.mix-track { grid-column: 1 / -1; height: 5px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.mix-fill { display: block; height: 100%; background: var(--plot-forecast); border-radius: inherit; }
+.mix-outcome { grid-column: 1 / -1; }
+.mix-footnote { line-height: 1.45; margin: .75rem 0 0; }
+@media (max-width: 680px) {
+  .mix-option span { min-height: 44px; }
+}
+@media (max-width: 440px) {
+  .mix-switch { width: 100%; }
+  .mix-option { flex: 1 1 0; text-align: center; min-width: 0; }
+  .mix-option span { padding-inline: .3rem; }
+  .mix-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .mix-value { grid-column: 2; grid-row: 1; }
+  .mix-count { grid-column: 1 / -1; grid-row: 3; }
+}

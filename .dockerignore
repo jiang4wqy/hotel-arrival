@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!requirements.txt
+!*.py
+!web/
+!web/**
+!templates/
+!templates/report.html
+!data/
+!data/model.json
+!data/demo.csv
+!deploy/
+!deploy/migrate.py

@@ -1,0 +1,54 @@
+# Apply after compose.yaml for the private, single-user UK trial.
+x-trial: &trial
+  restart: "on-failure:2"
+  pids_limit: 64
+  logging:
+    driver: json-file
+    options: {max-size: "2m", max-file: "2"}
+x-app-health: &health
+  test:
+    - CMD
+    - /bin/bash
+    - -ec
+    - >-
+      exec 3<>/dev/tcp/127.0.0.1/8000;
+      printf 'GET /health HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3;
+      IFS= read -r status <&3;
+      [[ "$$status" == *" 200 "* ]]
+  interval: 30s
+  start_period: 75s
+  timeout: 10s
+  retries: 3
+
+services:
+  profile:
+    <<: *trial
+    image: hotel-arrival-uk-profile:${HOTEL_TRIAL_TAG:?set the tested image tag}
+    build: !reset null
+    healthcheck: *health
+    cpus: 0.15
+    mem_limit: 96m
+    memswap_limit: 96m
+  datasets:
+    <<: *trial
+    image: hotel-arrival-uk-datasets:${HOTEL_TRIAL_TAG:?set the tested image tag}
+    build: !reset null
+    healthcheck: *health
+    cpus: 0.25
+    mem_limit: 192m
+    memswap_limit: 192m
+  analysis:
+    <<: *trial
+    image: hotel-arrival-uk-analysis:${HOTEL_TRIAL_TAG:?set the tested image tag}
+    build: !reset null
+    environment:
+      DEEPSEEK_API_KEY: ${HOTELARRIVAL_DEEPSEEK_API_KEY:?set the analysis key in model.env}
+    healthcheck: *health
+    cpus: 0.50
+    mem_limit: 256m
+    memswap_limit: 256m
+  gateway:
+    <<: *trial
+    cpus: 0.10
+    mem_limit: 32m
+    memswap_limit: 32m

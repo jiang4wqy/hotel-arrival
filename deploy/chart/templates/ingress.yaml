@@ -1,0 +1,23 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hotel-arrival
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: {{ .Values.ingress.className | quote }}
+  tls:
+    - hosts: [{{ required "set ingress.host to the project domain" .Values.ingress.host | quote }}]
+      secretName: {{ .Values.ingress.tlsSecret | quote }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          {{- range $path, $service := dict "/api/profile" "profile" "/api/datasets" "datasets" "/api/analysis" "analysis" "/" "profile" }}
+          - path: {{ $path | quote }}
+            pathType: Prefix
+            backend:
+              service: {name: {{ $service }}, port: {number: 8000}}
+          {{- end }}
+{{- end }}

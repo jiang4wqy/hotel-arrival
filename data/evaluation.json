@@ -1,0 +1,76 @@
+{
+  "first_test_day": "2017-06-01",
+  "last_test_day": "2017-08-31",
+  "test_calendar_days": 92,
+  "empty_hotel_days": 0,
+  "all": {
+    "hotel_days": 184,
+    "bookings": 9357,
+    "actual_arrivals": 9211,
+    "daily_mae_model": 0.7219320339551347,
+    "daily_mae_baseline": 0.9172016444463038
+  },
+  "by_hotel": {
+    "City Hotel": {
+      "hotel_days": 92,
+      "bookings": 6274,
+      "actual_arrivals": 6178,
+      "daily_mae_model": 0.8330141570808012,
+      "daily_mae_baseline": 1.179677682010907
+    },
+    "Resort Hotel": {
+      "hotel_days": 92,
+      "bookings": 3083,
+      "actual_arrivals": 3033,
+      "daily_mae_model": 0.6108499108294682,
+      "daily_mae_baseline": 0.6547256068817008
+    }
+  },
+  "demo_first_day": "2017-08-07",
+  "demo_last_day": "2017-08-13",
+  "demo_examples": {
+    "closest_prediction": {
+      "hotel": "City Hotel",
+      "arrival_date": "2017-08-10",
+      "bookings": 58,
+      "expected": 56.941508875706795,
+      "baseline": 56.323558726328486,
+      "actual": 57,
+      "model_error": 0.05849112429320513,
+      "baseline_error": 0.6764412736715144
+    },
+    "largest_error": {
+      "hotel": "Resort Hotel",
+      "arrival_date": "2017-08-09",
+      "bookings": 24,
+      "expected": 23.73486271585383,
+      "baseline": 23.574290918553213,
+      "actual": 22,
+      "model_error": 1.7348627158538292,
+      "baseline_error": 1.5742909185532135
+    }
+  },
+  "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S2352340918315191-mmc2.zip",
+  "source_archive_sha256": "6db57d635b9edec05f1cf9616ba6473e864909e4fc34819fa21cff58d518ee6a",
+  "source_counts": {
+    "Resort Hotel": {
+      "raw": 40060,
+      "train": 23058,
+      "not_yet_booked_at_cutoff": 3236,
+      "already_closed_at_cutoff": 10506,
+      "test": 3083,
+      "unresolved_at_training_cutoff": 177
+    },
+    "City Hotel": {
+      "raw": 79330,
+      "train": 38126,
+      "already_closed_at_cutoff": 31631,
+      "not_yet_booked_at_cutoff": 3109,
+      "test": 6274,
+      "unresolved_at_training_cutoff": 190
+    }
+  },
+  "sklearn_version": "1.4.2",
+  "numpy_version": "1.26.4",
+  "demo_rows": 656
+}

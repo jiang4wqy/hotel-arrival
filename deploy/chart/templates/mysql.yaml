@@ -1,0 +1,78 @@
+apiVersion: v1
+kind: Service
+metadata: {name: hotel-mysql}
+spec:
+  clusterIP: None
+  selector: {app: hotel-mysql}
+  ports: [{name: mysql, port: 3306, targetPort: 3306}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: hotel-mysql-init}
+data:
+  10-services.sh: |
+    #!/bin/bash
+    set -eu
+    for role in profile datasets analysis; do
+      var="HOTEL_${role^^}_PASSWORD"
+      pwd="${!var}"
+      [[ "$pwd" =~ ^[0-9a-f]{64}$ ]] || { echo "Invalid bootstrap credential for $role" >&2; exit 1; }
+      MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --protocol=socket -uroot <<SQL
+    CREATE DATABASE IF NOT EXISTS hotel_${role} CHARACTER SET utf8mb4;
+    CREATE USER IF NOT EXISTS 'hotel_${role}'@'%' IDENTIFIED BY '${pwd}';
+    GRANT ALL PRIVILEGES ON hotel_${role}.* TO 'hotel_${role}'@'%';
+    SQL
+    done
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: hotel-mysql}
+spec:
+  serviceName: hotel-mysql
+  replicas: 1
+  selector:
+    matchLabels: {app: hotel-mysql}
+  template:
+    metadata:
+      labels: {app: hotel-mysql}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: mysql
+          image: {{ .Values.mysql.image | quote }}
+          args: ["--innodb-buffer-pool-size=128M"]
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom: {secretKeyRef: {name: hotel-mysql-admin, key: password}}
+            {{- range $role := list "profile" "datasets" "analysis" }}
+            - name: HOTEL_{{ $role | upper }}_PASSWORD
+              valueFrom: {secretKeyRef: {name: hotel-{{ $role }}-db, key: password}}
+            {{- end }}
+          ports: [{name: mysql, containerPort: 3306}]
+          startupProbe:
+            exec: {command: ["mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]}
+            failureThreshold: 60
+            periodSeconds: 5
+          readinessProbe:
+            exec: {command: ["mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 200m, memory: 384Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          volumeMounts:
+            - {name: mysql-data, mountPath: /var/lib/mysql}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+      volumes:
+        - name: init
+          configMap:
+            name: hotel-mysql-init
+            defaultMode: 0555
+  volumeClaimTemplates:
+    - metadata: {name: mysql-data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        {{- with .Values.mysql.storageClass }}
+        storageClassName: {{ . | quote }}
+        {{- end }}
+        resources:
+          requests: {storage: {{ .Values.mysql.storage | quote }}}

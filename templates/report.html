@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ report.hotel }} · Operations report</title>
+<style>
+*{box-sizing:border-box}body{max-width:860px;margin:48px auto;padding:0 30px;color:#172b41;font:15px/1.55 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:40px;margin:.25em 0}h2{border-bottom:1px solid #bcaa8b;padding-bottom:6px;margin-top:1.6em}.meta,small{color:#526274}.label{letter-spacing:.14em;text-transform:uppercase;color:#735b37;font-size:12px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px 9px;border-bottom:1px solid #ddd;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}p{overflow-wrap:anywhere}.answer{white-space:pre-wrap}tr{break-inside:avoid}h2{break-after:avoid}@page{margin:17mm}@media print{body{max-width:none;margin:0;padding:0}}
+th,td{overflow-wrap:anywhere}thead{display:table-header-group}@media print{table{font-size:10pt}th,td{padding:4pt 5pt}}
+</style></head><body>
+<div class="label">Hotel Intelligence · Operations report</div><h1>{{ report.hotel }}</h1>
+<p class="meta">{{ report.get('dataset_name', 'Booking batch') }} · Saved {{ report.created_at }}<br>Batch {{ report.dataset_id }}<br>Report {{ report.id }}</p>
+{% set analysis = report.get('analysis') %}
+{% if analysis and analysis.days %}<p>Scheduled arrivals from {{ analysis.days[0].arrival_date }} through {{ analysis.days[-1].arrival_date }}.</p>{% endif %}
+{% if analysis and analysis.filters %}<p>{% for k,v in analysis.filters.items() %}{{ k|replace('_',' ') }} = {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+<h2>Findings and handover</h2><p>{{ report.summary }}</p>
+{% if analysis %}
+{% set k = analysis.kpis %}
+<table><thead><tr><th>Measure</th><th>Result</th></tr></thead><tbody>
+{% for name, field in [('Bookings','bookings'),('Active on the previous evening','eligible'),('Actual arrivals among those active bookings','actual_arrivals'),('Cancellations','canceled'),('No-shows','no_shows'),('Cancellations and no-shows combined','non_arrivals')] %}
+<tr><td>{{ name }}</td><td>{{ '{:,}'.format(k[field]) if k[field] is not none else 'Unavailable' }}</td></tr>{% endfor %}
+<tr><td>Cancellation rate</td><td>{{ '%.2f%%'|format(100*k.canceled/k.bookings) if k.bookings and k.canceled is not none else 'Unavailable' }}</td></tr>
+<tr><td>Combined non-arrival rate</td><td>{{ '%.2f%%'|format(100*k.non_arrival_rate) if k.non_arrival_rate is not none else 'Unavailable' }}</td></tr>
+<tr><td>Average daily rate (EUR)</td><td>{{ '%.2f'|format(k.adr) if k.adr is not none else 'Unavailable' }}</td></tr></tbody></table>
+{% if analysis.kind == 'history' %}
+<p>Each percentage uses all selected bookings for its row. Cancellations count the Canceled status. Combined non-arrivals include both Canceled and No-Show. Mean ADR includes every selected booking.</p>
+{% for field, title, label in [('market_segment','Market segments','Segment'),('distribution_channel','Distribution channels','Channel'),('customer_type','Customer types','Type')] %}
+{% if analysis.groups[field] %}
+<h2>{{ title }}</h2><table><thead><tr><th>{{ label }}</th><th>Bookings</th><th>Cancellations</th><th>Combined non-arrivals</th><th>Mean ADR (EUR)</th></tr></thead><tbody>
+{% for g in analysis.groups[field] %}
+<tr><td>{{ g.label }}</td><td>{{ '{:,}'.format(g.bookings) }}</td>
+<td>{{ '{:,} ({:.1%})'.format(g.canceled, g.canceled/g.bookings) }}</td>
+<td>{{ '{:,} ({:.1%})'.format(g.non_arrivals, g.non_arrival_rate) }}</td><td>{{ '%.2f'|format(g.adr) }}</td></tr>
+{% endfor %}</tbody></table>{% endif %}{% endfor %}
+{% else %}<p>The snapshot contains bookings active on the previous evening. The combined outcome requires a known arrival label for every booking in the selection. Reason for non-arrival, commercial groups and ADR are unavailable.</p>{% endif %}
+{% if analysis.risk %}
+<h2>Bookings ranked by non-arrival risk</h2>
+<p>Up to ten eligible bookings, highest estimated probability first. CSV row 1 is the first booking after the header.</p>
+<table><thead><tr><th>CSV row</th><th>Property</th><th>Arrival date</th><th>Lead time (days)</th><th>Non-arrival probability</th></tr></thead><tbody>
+{% for r in analysis.risk %}<tr><td>{{ r.row }}</td><td>{{ r.hotel }}</td><td>{{ r.arrival_date }}</td><td>{{ r.lead_time }}</td><td>{{ '%.2f%%'|format(100*r.probability) }}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% endif %}
+{% if report.get('assistant') %}
+<h2>Analyst question</h2><p>{{ report.assistant.question }}</p>
+<p class="answer">{{ report.assistant.answer }}</p><small>{{ report.assistant.mode }} · {{ report.assistant.created_at }}</small>
+{% for tool in report.assistant.tools %}<details><summary>{{ tool.name }}</summary><pre>{{ tool.result|tojson(indent=2) }}</pre></details>{% endfor %}
+{% endif %}
+<h2>Daily arrival forecast</h2>
+{% if report.days %}
+<table><thead><tr><th>Arrival date / property</th><th>Active bookings</th><th>Forecast</th><th>Baseline</th><th>Actual</th></tr></thead><tbody>
+{% for d in report.days %}<tr><td>{{ d.arrival_date }} · {{ d.hotel }}</td><td>{{ d.bookings }}</td><td>{{ '%.1f'|format(d.expected) }}</td><td>{{ '%.1f'|format(d.baseline) }}</td><td>{{ d.actual if d.actual is not none else '—' }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p>No bookings in this selection were active on the previous evening.</p>{% endif %}
+<h2>Scope</h2><p>Daily forecasts count bookings active on the evening before arrival. Guests, rooms and bookings created on the arrival day are outside this forecast. A dash marks an unavailable outcome.</p>
+</body></html>

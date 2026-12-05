@@ -1,0 +1,51 @@
+name: hotel-arrival
+x-app: &app
+  restart: unless-stopped
+  init: true
+x-access: &access
+  DEMO_USER: ${DEMO_USER:?set DEMO_USER for the demo}
+  DEMO_PASSWORD: ${DEMO_PASSWORD:?set DEMO_PASSWORD before starting}
+
+services:
+  profile:
+    <<: *app
+    image: hotel-arrival-profile:local
+    build: {context: ., args: {ROLE: profile}}
+    environment:
+      <<: *access
+      ROLE: profile
+      DATABASE_URL: sqlite:////state/profile.sqlite
+    volumes: [profile-data:/state]
+  datasets:
+    <<: *app
+    image: hotel-arrival-datasets:local
+    build: {context: ., args: {ROLE: datasets}}
+    environment:
+      <<: *access
+      ROLE: datasets
+      DATABASE_URL: sqlite:////state/datasets.sqlite
+    volumes: [datasets-data:/state]
+  analysis:
+    <<: *app
+    image: hotel-arrival-analysis:local
+    build: {context: ., args: {ROLE: analysis}}
+    environment:
+      <<: *access
+      ROLE: analysis
+      DEEPSEEK_API_KEY: ${HOTELARRIVAL_DEEPSEEK_API_KEY:-}
+      DATABASE_URL: sqlite:////state/analysis.sqlite
+      DATASETS_URL: http://datasets:8000
+    volumes: [analysis-data:/state]
+  gateway:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    ports: [ "127.0.0.1:${HOTEL_PORT:-8080}:80" ]
+    volumes: [ "./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro" ]
+    depends_on:
+      profile: {condition: service_healthy}
+      datasets: {condition: service_healthy}
+      analysis: {condition: service_healthy}
+volumes:
+  profile-data: {}
+  datasets-data: {}
+  analysis-data: {}

@@ -1,0 +1,64 @@
+{{- range $role := list "profile" "datasets" "analysis" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $role }}
+spec:
+  {{- if or (ne $role "analysis") (not $.Values.autoscaling.enabled) }}
+  replicas: 1
+  {{- end }}
+  selector:
+    matchLabels: {app: hotel-{{ $role }}}
+  template:
+    metadata:
+      labels: {app: hotel-{{ $role }}}
+    spec:
+      automountServiceAccountToken: false
+      {{- with $.Values.imagePullSecrets }}
+      imagePullSecrets: {{ . | toJson }}
+      {{- end }}
+      containers:
+        - name: {{ $role }}
+          image: {{ required (printf "provide images.%s with an ACR tag or digest" $role) (index $.Values.images $role) | quote }}
+          ports:
+            - {name: http, containerPort: 8000}
+          envFrom:
+            - secretRef: {name: hotel-demo-access}
+          env:
+            - {name: ROLE, value: "{{ $role }}"}
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: hotel-{{ $role }}-db, key: DATABASE_URL}
+            {{- if eq $role "analysis" }}
+            - {name: DATASETS_URL, value: "http://datasets:8000"}
+            - name: DEEPSEEK_API_KEY
+              valueFrom:
+                secretKeyRef: {name: hotel-analysis-deepseek, key: DEEPSEEK_API_KEY, optional: true}
+            {{- end }}
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            failureThreshold: 36
+            periodSeconds: 5
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: 700m, memory: 384Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: {{ $role }}}
+spec:
+  selector: {app: hotel-{{ $role }}}
+  ports:
+    - {name: http, port: 8000, targetPort: http}
+{{- end }}

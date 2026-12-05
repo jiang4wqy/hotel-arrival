@@ -1,0 +1,4 @@
+ARG BASE_IMAGE=hotel-arrival-uk-app:local
+FROM ${BASE_IMAGE}
+ARG SERVICE_ROLE
+ENV ROLE=${SERVICE_ROLE}

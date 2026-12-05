@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#20382e">
+  <title>Arrival Desk · Front office</title>
+  <link rel="preload" href="/desk-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/lobby.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/booking-mix.css">
+  <script src="/booking-mix.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="wordmark" href="#/" aria-label="Arrival Desk home"><span class="door" aria-hidden="true"><i></i></span>Arrival Desk</a>
+      <nav class="main-nav" aria-label="Workspace">
+        <a href="#/">Front office</a>
+        <a href="#/history">Saved briefings</a>
+        <a href="/#/overview">Platform overview</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div id="status" class="wrap" role="status" aria-live="polite" hidden></div>
+    <section id="home-view" aria-labelledby="home-title">
+      <div class="pagehead">
+        <img class="hero-photo" src="/lobby.webp" alt="" fetchpriority="high">
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <p class="overline">Lisbon &amp; the Algarve</p>
+          <h1 id="home-title" tabindex="-1">Arrival <em>planning</em></h1>
+          <p class="hero-detail">Plan tomorrow’s front desk from the bookings still active tonight.</p>
+        </div>
+      </div>
+      <div class="wrap home-content">
+        <section aria-labelledby="examples-title">
+          <div class="section-heading">
+            <h2 id="examples-title">Explore a booking example</h2>
+            <p>Choose a case to open its forecast.</p>
+          </div>
+          <div class="examples">
+            <button class="example city" type="button" data-example="city-week">
+              <span class="case-top"><span class="overline">Lisbon · City hotel</span><span class="case-mark city-mark" aria-hidden="true"><i></i></span></span>
+              <strong>A week in Lisbon</strong>
+              <span class="case-question">When should the front desk expect its busiest day?</span>
+              <span class="case-meta">7–13 Aug 2017 · 418 bookings</span>
+              <span class="case-cta">Open analysis <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="example resort" type="button" data-example="resort-week">
+              <span class="case-top"><span class="overline">Algarve · Resort hotel</span><span class="case-mark resort-mark" aria-hidden="true"><i></i></span></span>
+              <strong>The resort week</strong>
+              <span class="case-question">How closely did the forecast match actual arrivals?</span>
+              <span class="case-meta">7–13 Aug 2017 · 238 bookings</span>
+              <span class="case-cta">Open analysis <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="example summer" type="button" data-example="summer">
+              <span class="case-top"><span class="overline">Both properties</span><span class="case-mark summer-mark" aria-hidden="true"><i></i></span></span>
+              <strong>The summer season</strong>
+              <span class="case-question">How does the booking mix change by property and month?</span>
+              <span class="case-meta">Jun–Aug 2017 · 9,357 bookings</span>
+              <span class="case-cta">Open analysis <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+        </section>
+        <details id="custom-batch" class="folio-disclosure">
+          <summary><span>Use your own bookings</span><small>Upload a CSV or reopen a batch</small></summary>
+          <div class="custom-content">
+            <div class="property-control"><label for="hotel">Hotel for this analysis</label>
+              <select id="hotel" name="hotel"><option value="City Hotel">City Hotel · Lisbon</option><option value="Resort Hotel">Resort Hotel · Algarve</option></select>
+            </div>
+            <div class="source-forms">
+              <form id="import">
+                <h3>Upload a CSV</h3>
+                <p>Include one row per active reservation. Actual arrivals are optional.</p>
+                <div class="form-row"><label class="file-picker" for="file"><span id="file-name">Choose CSV file</span></label>
+                  <input type="file" id="file" name="file" accept=".csv,text/csv">
+                  <button type="submit" id="upload" class="primary" disabled>Import &amp; analyse</button></div>
+                <a class="template-link" href="/sample.csv" download="hotel-arrivals.csv">Download an example CSV</a>
+              </form>
+              <form id="settings">
+                <h3><label for="batch">Saved booking batches</label></h3>
+                <p>Open a previously imported file for the selected hotel.</p>
+                <div class="form-row"><select id="batch" required></select>
+                  <button class="secondary" id="run" type="submit" disabled>Open analysis</button></div>
+              </form>
+            </div>
+          </div>
+        </details>
+        <details class="coverage folio-disclosure">
+          <summary><span>About the data</span><small>2 Portuguese hotels · 119,390 original bookings</small></summary>
+          <p>Antonio, de Almeida and Nunes published 79,330 bookings from a city hotel in Lisbon and 40,060 from an Algarve resort, July 2015–August 2017. The properties are anonymous and the lobby image is illustrative. The 92-day summer evaluation uses 9,357 eligible bookings held out from training. Both examples from August are part of that evaluation. <a href="https://doi.org/10.1016/j.dib.2018.11.126">Read the original study</a></p>
+        </details>
+      </div>
+    </section>
+
+    <section id="overview-view" class="wrap inner-view" aria-labelledby="overview-title" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Front office</a><span aria-hidden="true">/</span><span aria-current="page">Period analysis</span></nav>
+      <div class="view-header">
+        <div><h1 id="overview-title" tabindex="-1">Period analysis</h1><p class="scope" id="overview-scope"></p></div>
+        <div class="filters">
+          <div><label for="overview-hotel">Property</label><select id="overview-hotel"><option value="City Hotel">City Hotel · Lisbon</option><option value="Resort Hotel">Resort Hotel · Algarve</option></select></div>
+          <div id="month-control" hidden><label for="month">Period</label><select id="month"></select></div>
+        </div>
+      </div>
+      <dl class="overview-metrics metrics">
+        <div class="metric lead"><dt>Expected arrivals</dt><dd id="period-expected"></dd></div>
+        <div class="metric"><dt>Active bookings</dt><dd id="period-bookings"></dd></div>
+        <div class="metric peak"><dt>Peak daily forecast</dt><dd><span id="period-peak"></span><small id="period-peak-date"></small></dd><a id="open-peak" class="peak-link">Open peak day <span aria-hidden="true">→</span></a></div>
+      </dl>
+      <div class="analysis-grid">
+        <section class="panel trend" aria-labelledby="trend-title">
+          <div class="block-head"><h2 id="trend-title">Arrival trend</h2><button class="secondary" id="overview-reveal" type="button" aria-pressed="false">Reveal actuals</button></div>
+          <p class="scope" id="chart-scope"></p>
+          <div class="legend"><span><i></i>Forecast</span><span><i class="baseline"></i>Baseline</span><span id="actual-key" hidden><i class="actual"></i>Actual</span></div>
+          <canvas id="chart" role="img" aria-label="Daily arrival estimates. The same values appear in the dates table."></canvas>
+          <div class="accuracy" id="accuracy" hidden><h3>Forecast accuracy</h3><p id="error-scope" class="scope"></p>
+            <dl><div><dt>Forecast error</dt><dd id="model-error"></dd></div><div><dt>Baseline error</dt><dd id="baseline-error"></dd></div></dl>
+          </div>
+        </section>
+        <section class="panel mix" id="dimension-panel" aria-label="Booking patterns"></section>
+      </div>
+      <section class="panel dates" aria-labelledby="dates-title">
+        <div class="section-heading"><h2 id="dates-title">Arrival dates</h2><p id="table-hint">Select a date to open its front desk briefing.</p></div>
+        <div class="table-scroll" role="region" aria-labelledby="dates-title" tabindex="0"><table>
+          <thead><tr><th scope="col">Arrival date</th><th scope="col">Bookings</th><th scope="col">Forecast</th><th scope="col">Baseline</th><th scope="col">Actual</th></tr></thead>
+          <tbody id="figures-body"></tbody>
+        </table></div>
+      </section>
+    </section>
+
+    <section id="day-view" class="wrap inner-view daily-view" aria-labelledby="day-title" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Front office</a><span aria-hidden="true">/</span><a id="back-overview">Period analysis</a><span aria-hidden="true">/</span><span aria-current="page">Daily briefing</span></nav>
+      <article class="day-sheet">
+        <div class="day-head"><div><p class="overline">Front desk briefing</p><h1 id="day-title" tabindex="-1">Daily briefing</h1><p id="day-scope" class="scope"></p></div><button type="button" class="secondary" id="print">Print briefing</button></div>
+        <dl class="day-metrics metrics">
+          <div class="metric lead"><dt>Expected arrivals</dt><dd id="expected"></dd></div>
+          <div class="metric"><dt>Active bookings</dt><dd id="bookings"></dd></div>
+          <div class="metric"><dt>Historical baseline</dt><dd id="baseline"></dd></div>
+          <div class="metric"><dt>Actual arrivals</dt><dd id="actual"></dd></div>
+        </dl>
+        <section class="handover"><h2>Shift handover</h2><p id="brief"></p><p id="summary"></p></section>
+        <section class="day-comparison"><div class="block-head"><h2>Forecast check</h2><button id="day-reveal" class="secondary" type="button" aria-pressed="false">Reveal actuals</button></div><p id="compare" class="scope"></p></section>
+      </article>
+      <nav class="day-nav" aria-label="Arrival dates"><a id="prev">← Previous date</a><a id="next">Next date →</a></nav>
+    </section>
+
+    <section id="history-view" class="wrap inner-view" aria-labelledby="history-title" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Front office</a><span aria-hidden="true">/</span><span aria-current="page">Saved briefings</span></nav>
+      <div class="view-header"><div><h1 id="history-title" tabindex="-1">Saved briefings</h1><p class="scope">Reopen a report to review its forecast or print a daily handover.</p></div></div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: hotel-arrival
+description: Three hotel operations services and their MySQL storage
+type: application
+version: 1.0.0
+appVersion: "1"

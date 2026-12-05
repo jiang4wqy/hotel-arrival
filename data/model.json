@@ -1,0 +1,23 @@
+{
+  "model": "binary logistic regression for next-day arrival",
+  "features": [
+    "city_hotel",
+    "log_lead_days",
+    "log_previous_cancellations",
+    "month_sin",
+    "month_cos"
+  ],
+  "intercept": 3.2787242850776015,
+  "coefficients": [
+    -0.5477816404897751,
+    0.23333980520358877,
+    0.5048330107172211,
+    -0.17868117137547287,
+    -0.23347517829204212
+  ],
+  "baseline_by_hotel": {
+    "City Hotel": 0.9710958401091119,
+    "Resort Hotel": 0.9822621216063839
+  },
+  "training_outcomes_known_before": "2017-06-01"
+}
