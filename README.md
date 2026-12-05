@@ -16,11 +16,17 @@
 ./tools/start_desk.ps1
 ```
 
+macOS 或 Linux 在同一目录运行下面的命令。Python 不叫 `python3.12` 时，用 `PYTHON=python3 ./tools/start_desk.sh` 指定。数据保存在 `~/.local/state/HotelArrivalDesk`（设置了 `XDG_STATE_HOME` 时放在其下）。
+
+```bash
+./tools/start_desk.sh
+```
+
 启动器只监听本机回环地址，并启动三个独立服务。Windows 上偏好、批次和报告保存在当前用户的 `%LOCALAPPDATA%/HotelArrivalDesk` 中。关闭启动进程后可用同一命令重新打开。云端环境使用 HTTPS 和项目评阅账号。
 
 ## DeepSeek 本机凭据
 
-在项目目录运行 `./tools/deepseek.ps1 Save` 可输入或轮换密钥。Windows 用当前账户加密保存到 `%LOCALAPPDATA%/HotelArrivalDesk/deepseek-key.dpapi`。运行 `./tools/deepseek.ps1 Check` 可通过 DeepSeek 官方模型列表验证凭据。准备启动本机演示或 Docker Compose 时，在同一 PowerShell 窗口运行 `./tools/deepseek.ps1 Load`，启动器会将 `DEEPSEEK_API_KEY` 传给分析服务。模型服务地址为 [DeepSeek 官方 API](https://api-docs.deepseek.com/)。
+在项目目录运行 `./tools/deepseek.ps1 Save` 可输入或轮换密钥。Windows 用当前账户加密保存到 `%LOCALAPPDATA%/HotelArrivalDesk/deepseek-key.dpapi`。运行 `./tools/deepseek.ps1 Check` 可通过 DeepSeek 官方模型列表验证凭据。准备启动本机演示或 Docker Compose 时，在同一 PowerShell 窗口运行 `./tools/deepseek.ps1 Load`，启动器会将 `DEEPSEEK_API_KEY` 传给分析服务。macOS 或 Linux 先在同一终端运行 `read -rs HOTELARRIVAL_DEEPSEEK_API_KEY && export HOTELARRIVAL_DEEPSEEK_API_KEY`，粘贴密钥后回车（不会显示也不会写进命令历史），再启动 `./tools/start_desk.sh`。模型服务地址为 [DeepSeek 官方 API](https://api-docs.deepseek.com/)。
 
 ## 课堂演示
 
@@ -59,6 +65,8 @@ py -3.12 -B tools/verify_platform.py
 py -3.12 -B tools/verify_operations.py
 py -3.12 -B tools/test_assistant.py
 ```
+
+macOS 或 Linux 把 `py -3.12` 换成 `python3.12`。
 
 此测试创建三个临时服务，真实上传样例，交叉验证有标签与无标签的预测，并重启后读回原报告。复现实验所需的原始数据、训练入口、版本与划分见 [数据说明](data/README.md)。
 
