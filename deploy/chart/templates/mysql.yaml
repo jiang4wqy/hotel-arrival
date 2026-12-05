@@ -40,7 +40,9 @@ spec:
       containers:
         - name: mysql
           image: {{ .Values.mysql.image | quote }}
-          args: ["--innodb-buffer-pool-size=128M"]
+          args: ["--innodb-buffer-pool-size=32M", "--performance-schema=OFF", "--innodb-log-buffer-size=4M",
+                 "--innodb-redo-log-capacity=16M", "--max-connections=40", "--tmp-table-size=8M",
+                 "--max-heap-table-size=8M", "--key-buffer-size=1M"]
           env:
             - name: MYSQL_ROOT_PASSWORD
               valueFrom: {secretKeyRef: {name: hotel-mysql-admin, key: password}}
@@ -57,7 +59,7 @@ spec:
             exec: {command: ["mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]}
             periodSeconds: 5
           resources:
-            requests: {cpu: 200m, memory: 384Mi}
+            requests: {cpu: 200m, memory: 320Mi}
             limits: {cpu: "1", memory: 1Gi}
           volumeMounts:
             - {name: mysql-data, mountPath: /var/lib/mysql}

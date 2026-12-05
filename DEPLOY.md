@@ -18,7 +18,7 @@ docker compose ps
 
 ## 2. 云端前置条件
 
-- 一台可管理的专用 Linux ECS、一个已许可使用的 ACR 命名空间和三个仓库。4 GiB 内存是此小型演示的起始建议，按实际 Pod 指标调整。数据库用 K3s 本地持久卷，系统盘要留出镜像、数据库和日志空间。
+- 一台可管理的专用 Linux ECS、一个已许可使用的 ACR 命名空间和三个仓库。低并发试跑可从 2 vCPU、4 GiB 起步。本次课堂演示使用 4 vCPU、8 GiB，为 Linux、K3s 和扩缩容留余量。按实际节点与 Pod 的峰值调整。数据库用 K3s 本地持久卷，系统盘要留出镜像、数据库和日志空间。
 - 一套可用的单节点 K3s，启用 Traefik、local-path 存储供应器和 metrics-server；操作终端有 `kubectl`、Helm 3、Python 3。使用更换过域名或入口的旧服务器前先核对端口占用。Kubernetes 管理入口仅限管理网络，本项目的 MySQL 不开放公网端口。[K3s 安装要求](https://docs.k3s.io/installation/requirements)
 - 单独的项目域名或子域名，第一阶段设 **一个 A 记录** 指向此 ECS。为该域名准备受信任的 TLS 完整证书链和私钥，可使用已有通配符证书或云证书服务签发的证书。证书私钥放在项目外。公网开放 HTTPS 443，不需要将本机 Docker 的 8080 对外开放。
 - 下列云端示例使用 Bash。先用 `kubectl config current-context` 和 `kubectl get nodes -o wide` 核对目标集群。确认一个节点 Ready、`kubectl get storageclass` 存在默认存储类、`kubectl top nodes` 能读取指标。单节点无法证明整机故障时仍能提供服务。

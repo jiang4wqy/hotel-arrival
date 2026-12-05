@@ -58,7 +58,8 @@ def run(helm, app_image):
     manifests = list(yaml.safe_load_all(render.stdout))
     init = next(d for d in manifests if d["kind"] == "ConfigMap")
     mysql = next(d for d in manifests if d["kind"] == "StatefulSet")
-    mysql_image = mysql["spec"]["template"]["spec"]["containers"][0]["image"]
+    mysql_container = mysql["spec"]["template"]["spec"]["containers"][0]
+    mysql_image = mysql_container["image"]
     # Use the exact executable mounted by the Helm chart.
     init_content = init["data"]["10-services.sh"].encode()
     passwords = {r: secrets.token_hex(32) for r in ROLES}
@@ -71,7 +72,7 @@ def run(helm, app_image):
                    "--network-alias", "hotel-mysql"]
         for variable in db_environment:
             db_args.extend(["--env", variable])
-        db = output(command([*db_args, mysql_image, "--innodb-buffer-pool-size=128M"],
+        db = output(command([*db_args, mysql_image, *mysql_container.get("args", [])],
                             env=db_environment))
         created.append(db)
         copy_file(db, "10-services.sh", init_content, "/docker-entrypoint-initdb.d", 0o555)
