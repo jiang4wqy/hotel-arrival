@@ -1,0 +1,22 @@
+[
+  {
+    "latest_event_utc": "2026-12-05T16:00:06Z",
+    "reason": "SuccessfulRescale",
+    "message": "New size: 2; reason: cpu resource utilization (percentage of request) above target"
+  },
+  {
+    "latest_event_utc": "2026-12-05T16:00:36Z",
+    "reason": "SuccessfulRescale",
+    "message": "New size: 3; reason: cpu resource utilization (percentage of request) above target"
+  },
+  {
+    "latest_event_utc": "2026-12-05T16:05:52Z",
+    "reason": "SuccessfulRescale",
+    "message": "New size: 2; reason: All metrics below target"
+  },
+  {
+    "latest_event_utc": "2026-12-05T16:06:22Z",
+    "reason": "SuccessfulRescale",
+    "message": "New size: 1; reason: All metrics below target"
+  }
+]

@@ -1,0 +1,302 @@
+{
+  "namespace": "hotel-analysis-recovery-2e32e02fd0c9",
+  "began_hk": "2026-12-06T00:20:29.470+08:00",
+  "ok": true,
+  "samples": [
+    {
+      "elapsed_s": 0.489,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 1.002,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 1.508,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 2.023,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 2.538,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 3.031,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 3.531,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 4.089,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 4.576,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 5.172,
+      "ready": 1,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    },
+    {
+      "elapsed_s": 5.678,
+      "ready": 2,
+      "uids": [
+        "71a8f307-9164-4549-8b25-e6e1451c7ec2",
+        "f16e7bf9-20c0-4ac5-a975-8d4ee03ea8cb"
+      ],
+      "service": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      },
+      "survivor": {
+        "http": 200,
+        "matches_reference": true,
+        "eligible": 58,
+        "actual_arrivals": 57,
+        "expected": 56.941508875706795
+      }
+    }
+  ],
+  "production_digests": {
+    "analysis": "sha256:1377be255134a49cc64043eea3992595b1c9e6755dd50b6e201daad25dbd8b5e",
+    "datasets": "sha256:3a4f1cbfa692a347665f3702488b14c1f3c035e4cc37adf6d2e244db01e2305b"
+  },
+  "inputs": {
+    "sample": "city-week.csv",
+    "hotel": "City Hotel",
+    "date": "2017-08-10",
+    "eligible": 58,
+    "actual_arrivals": 57
+  },
+  "baseline": [
+    {
+      "name": "recovery-analysis-65cfb7654b-czgn4",
+      "uid": "412524be-13c4-4242-85b8-d3c1a29316e3",
+      "ready": true,
+      "digest": "sha256:1377be255134a49cc64043eea3992595b1c9e6755dd50b6e201daad25dbd8b5e"
+    },
+    {
+      "name": "recovery-analysis-65cfb7654b-kk4h4",
+      "uid": "71a8f307-9164-4549-8b25-e6e1451c7ec2",
+      "ready": true,
+      "digest": "sha256:1377be255134a49cc64043eea3992595b1c9e6755dd50b6e201daad25dbd8b5e"
+    }
+  ],
+  "victim": {
+    "name": "recovery-analysis-65cfb7654b-czgn4",
+    "uid": "412524be-13c4-4242-85b8-d3c1a29316e3",
+    "ready": true,
+    "digest": "sha256:1377be255134a49cc64043eea3992595b1c9e6755dd50b6e201daad25dbd8b5e"
+  },
+  "survivor": {
+    "name": "recovery-analysis-65cfb7654b-kk4h4",
+    "uid": "71a8f307-9164-4549-8b25-e6e1451c7ec2",
+    "ready": true,
+    "digest": "sha256:1377be255134a49cc64043eea3992595b1c9e6755dd50b6e201daad25dbd8b5e"
+  },
+  "delete_requested_hk": "2026-12-06T00:20:38.398+08:00",
+  "replacement": {
+    "name": "recovery-analysis-65cfb7654b-qvp7l",
+    "uid": "f16e7bf9-20c0-4ac5-a975-8d4ee03ea8cb",
+    "ready": true,
+    "digest": "sha256:1377be255134a49cc64043eea3992595b1c9e6755dd50b6e201daad25dbd8b5e"
+  },
+  "replacement_direct": {
+    "http": 200,
+    "matches_reference": true,
+    "eligible": 58,
+    "actual_arrivals": 57,
+    "expected": 56.941508875706795
+  },
+  "observed_recovery_s": 5.705,
+  "ended_hk": "2026-12-06T00:20:44.103+08:00",
+  "production_deployments_match": {
+    "analysis": true,
+    "datasets": true
+  },
+  "cleanup": {
+    "requested_hk": "2026-12-06T00:20:44.739+08:00",
+    "namespace_uid": "8af7d2ca-5b30-480e-b7dc-46f0b59297bb",
+    "confirmed_deleted": true,
+    "confirmed_hk": "2026-12-06T00:20:54.489+08:00"
+  }
+}

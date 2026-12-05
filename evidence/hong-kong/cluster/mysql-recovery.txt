@@ -1,0 +1,23 @@
+Hotel Intelligence  /  Hong Kong ECS
+MySQL persistence after Pod replacement
+Verified 2026-12-05 22:52:37 UTC+8    |    Kubernetes namespace: hotel-arrival
+
+$ python3 tools/verify_hk_mysql.py compare before.json after.json
+PASS profile: 1 records unchanged, two cross-schema reads denied
+PASS datasets: 2 records unchanged, two cross-schema reads denied
+PASS analysis: 4 records unchanged, two cross-schema reads denied
+PASS replacement MySQL Pod uses the same Bound PVC and PV
+
+POD AND STORAGE
+Previous Pod   fb2cd373-5696-43f1-ae1b-edce86ebf676
+Current Pod    8405f087-0a49-4c0a-931a-48d1909dab62
+Bound claim    mysql-data-hotel-mysql-0   |   2Gi   |   local-path
+Same PV        pvc-09ad7956-7d64-42a1-be0d-c9709b918e86
+
+RECORD PAYLOADS
+SHA-256 of each service's record IDs and payload digests, in binary ID order
+profile     723a261a697710e15f99feea73f06a8bd5ac4a26252e9296895b6d9b27e0d442
+datasets    49e7b703a78e29deaf81643a28ef4827db6d70e0dcd1392ac87d1a4f6fa47121
+analysis    d732131182faf87d0c80c26fc586e975b54ef0b70600e1237a2e92019a34b4e4
+
+Source: before.json, after.json and result.txt from the same recovery test.

@@ -1,0 +1,27 @@
+Registry images running in Kubernetes
+47.243.69.145 | 2026-12-05 22:49:48 UTC+8
+
+$ kubectl -n hotel-arrival get pods -l 'app in (hotel-profile,hotel-datasets,hotel-analysis)'
+NAME                        READY   STATUS    RESTARTS        AGE
+analysis-7b6fbd9756-srb2c   1/1     Running   0               40s
+analysis-7b6fbd9756-xm7sv   1/1     Running   6 (3m50s ago)   8m41s
+analysis-7b6fbd9756-zwp92   1/1     Running   0               40s
+datasets-7d4d548556-97sbs   1/1     Running   5 (5m15s ago)   8m41s
+profile-688bc988f8-l8fp2    1/1     Running   6 (4m26s ago)   8m41s
+
+$ Image references from kubectl -n hotel-arrival get pods -o custom-columns
+analysis
+  configured   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-analysis:hk-20261205-v1
+  running ID   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-analysis@sha256:38a79b2a7c87f8dfe232a43bbe7d5c6e65d5426b2682b46a0e902aeb7f340f37
+analysis
+  configured   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-analysis:hk-20261205-v1
+  running ID   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-analysis@sha256:38a79b2a7c87f8dfe232a43bbe7d5c6e65d5426b2682b46a0e902aeb7f340f37
+analysis
+  configured   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-analysis:hk-20261205-v1
+  running ID   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-analysis@sha256:38a79b2a7c87f8dfe232a43bbe7d5c6e65d5426b2682b46a0e902aeb7f340f37
+datasets
+  configured   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-datasets:hk-20261205-v1
+  running ID   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-datasets@sha256:43f18f805f67481adf68474e8b3fea81b09fe28938b5a7733a8fb508ff91e5f2
+profile
+  configured   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-profile:hk-20261205-v1
+  running ID   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-profile@sha256:c234b120fd116c2f0ea0c8c994274bfeb17940d128196963f8d4688179b09196

@@ -1,0 +1,12 @@
+elapsed_s,ready_pods,service_http,service_reference_match,survivor_http,survivor_reference_match
+0.489,1,200,True,200,True
+1.002,1,200,True,200,True
+1.508,1,200,True,200,True
+2.023,1,200,True,200,True
+2.538,1,200,True,200,True
+3.031,1,200,True,200,True
+3.531,1,200,True,200,True
+4.089,1,200,True,200,True
+4.576,1,200,True,200,True
+5.172,1,200,True,200,True
+5.678,2,200,True,200,True
