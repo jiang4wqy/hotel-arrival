@@ -1,6 +1,6 @@
 # Hotel Arrival · 部署与验收
 
-英国课堂站已用 Caddy 提供公网 HTTPS，后台使用 Docker Compose 与 SQLite。课程完整版的部署目标是在专用 ECS 的 K3s 集群中运行三个应用和 MySQL，通过 Kubernetes Ingress 提供 HTTPS。应用分别提供 `/api/profile`、`/api/datasets`、`/api/analysis`，首页由 profile 提供。每个服务监听容器端口 8000，只访问自己的数据库。分析服务通过已认证的 HTTP 请求读取批次。课堂账号和内部评阅账号分别验证；应用自身的 `GET /health` 供容器健康探针使用。
+课程完整版的部署目标是在专用 ECS 的 K3s 集群中运行三个应用和 MySQL，通过 Kubernetes Ingress 提供 HTTPS。应用分别提供 `/api/profile`、`/api/datasets`、`/api/analysis`，首页由 profile 提供。每个服务监听容器端口 8000，只访问自己的数据库。分析服务通过已认证的 HTTP 请求读取批次。评阅入口使用独立的项目账号。应用自身的 `GET /health` 供容器健康探针使用。
 
 ## 1. 本地 Docker / SQLite
 
@@ -17,40 +17,6 @@ docker compose ps
 在本机打开 `http://127.0.0.1:8080`，登录后选择酒店，上传 `data/demo.csv` 或点击样例入口，生成并保存交班简报。如果 8080 正被使用，启动前设置 `$env:HOTEL_PORT='18080'`，访问时改用该端口。记录所选酒店、样例日期、批次与报告编号。普通 `docker compose down` 会保留三个独立数据卷。生产环境使用 MySQL。
 
 ## 2. 云端前置条件
-
-### 英国课堂站（公网访问）
-
-同学用浏览器打开课堂主网址，在登录框输入单独分发的课堂账号和密码即可。本机关闭代理后已验证登录与分析。课堂成员共用示例、批次和报告，上传练习请使用公开样例。[打开英国酒店课堂站](https://hotel.86.53.181.46.sslip.io/)
-
-备用域名指向同一台英国机和同一课堂网关。测试时，本机使用系统代理可以访问备用域名，关闭代理后连接被重置。[备用入口](https://hotel.campuspass-uk.duckdns.org/)
-
-公网请求由 Caddy 在 443 端口按域名转发到 `127.0.0.1:18081`。课堂 Nginx 网关验证课堂账号，再使用服务器保存的内部凭据访问酒店应用。网关内存上限 32 MiB，分析助手的共享配额为每分钟 3 个请求，最多 2 个同时执行。超额时返回 429，提示 20 秒后重试。配置见[课堂网关 Compose](deploy/uk-classroom/compose.yaml) 与 [Nginx 配置](deploy/uk-classroom/nginx.conf)。
-
-英国机上的课堂网关是独立的 Compose 项目 `hotel-uk-classroom`。第一条命令查看课堂网关状态；更新配置后用第二条命令启动该服务。
-
-```sh
-docker compose -f /opt/hotel-arrival-trial/classroom/gate/compose.yaml ps classroom
-docker compose -f /opt/hotel-arrival-trial/classroom/gate/compose.yaml up -d classroom
-```
-
-### 英国评阅入口（SSH 隧道）
-
-英国机私下试用时，网关只绑定远端回环端口 18080。在已配置 `uk-server` SSH 别名的电脑上，如需重新建立隧道，运行 `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18865:127.0.0.1:18080 uk-server`，再打开 [英国试用版](http://127.0.0.1:18865/)。隧道已开时可以直接访问。项目的试用账号单独保存在本机用户目录，未收入源码仓库。
-
-服务器用固定入口 `/opt/hotel-arrival-trial/uk-trial up` 启动 Compose 项目 `hotel-uk-trial`，用 `/opt/hotel-arrival-trial/uk-trial ps` 查看状态。入口自动读取同目录下的 `trial.env`（评阅账号、密码和镜像标签）和 `model.env`（仅供 Analysis 使用的 DeepSeek 密钥）。三个角色各有独立镜像和 SQLite 卷，连同 Nginx 共四个容器，合计限用 1 个 CPU 核、576 MiB 内存。镜像构建、配置权限、固定入口安装和回滚步骤见[英国试用版发布与回滚](deploy/uk-trial.md)。
-
-在英国服务器的当前发布目录运行以下命令。第一条验收上传、报告回读和连续追问。第二条导入 15,885 行夏季样本，请 DeepSeek 回答到店预测、两家酒店取消率和实际未到店笔数三个问题，核对工具结果，并保存和回读第一问的报告。
-
-```sh
-python3 tools/verify_uk_trial.py http://127.0.0.1:18080 --env-file /opt/hotel-arrival-trial/trial.env
-python3 tools/verify_live_agent.py http://127.0.0.1:18080 --env-file /opt/hotel-arrival-trial/trial.env --save-report
-```
-
-三问脚本每题输出一条 JSON，包含模型名称、回答和工具结果。通过隧道登录后，在试用站点地址后加上第一条 JSON 的 `report_route`（`/#/reports/saved/<报告编号>`），即可查看已保存的预测报告。已完成的操作及结果见[项目验收记录](evidence/local-check.md)。
-
-### 课程完整版（ECS / K3s）
-
-英国课堂站已验证公网 HTTPS、Docker Compose、三个应用和 SQLite。课程环境仍需验证 ACR 镜像推送、K3s 上的 Helm 发布与 MySQL 迁移、PVC 绑定、Kubernetes HTTPS Ingress 和 HPA 扩缩容。
 
 - 一台可管理的专用 Linux ECS、一个已许可使用的 ACR 命名空间和三个仓库。4 GiB 内存是此小型演示的起始建议，按实际 Pod 指标调整。数据库用 K3s 本地持久卷，系统盘要留出镜像、数据库和日志空间。
 - 一套可用的单节点 K3s，启用 Traefik、local-path 存储供应器和 metrics-server；操作终端有 `kubectl`、Helm 3、Python 3。使用更换过域名或入口的旧服务器前先核对端口占用。Kubernetes 管理入口仅限管理网络，本项目的 MySQL 不开放公网端口。[K3s 安装要求](https://docs.k3s.io/installation/requirements)
