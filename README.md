@@ -2,7 +2,7 @@
 
 运营人员可以上传历史预订台账，比较取消、爽约、房价和渠道，再用到店前夜的有效订单预测接待量。AI 助手能用中文或英文查询当前批次，展示计算依据，并将回答保存为可重开的报告。每行代表一笔预订。
 
-[本机网站](http://127.0.0.1:8765/) · [模型与数据](data/README.md) · [Docker、ECS 与 Helm 部署](DEPLOY.md) · [课程作业要求](https://ispace.bnbu.edu.cn/mod/assign/view.php?id=393099)
+[本机网站](http://127.0.0.1:8765/) · [模型与数据](data/README.md) · [Docker、ECS 与 Helm 部署](DEPLOY.md) · [课程作业要求](https://ispace.bnbu.edu.cn/mod/assign/view.php?id=393099) · [项目计划与验收](PROJECT_PLAN.md)
 
 [首页实景](evidence/hotel-intelligence-home.png) · [经营总览](evidence/hotel-intelligence-overview.png) · [已保存报告](evidence/hotel-intelligence-briefing.png)
 
