@@ -60,6 +60,8 @@ macOS 或 Linux 在同一目录运行下面的命令。Python 不叫 `python3.12
 
 ## 验证与云端验收
 
+[服务间数据传输与工程取舍](docs/ANALYSIS_DATA_TRANSFER_NOTES.md)
+
 ```powershell
 py -3.12 -B tools/verify_platform.py
 py -3.12 -B tools/verify_operations.py
