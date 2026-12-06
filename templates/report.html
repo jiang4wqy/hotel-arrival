@@ -47,5 +47,5 @@ th,td{overflow-wrap:anywhere}thead{display:table-header-group}@media print{table
 <table><thead><tr><th>Arrival date / property</th><th>Active bookings</th><th>Forecast</th><th>Baseline</th><th>Actual</th></tr></thead><tbody>
 {% for d in report.days %}<tr><td>{{ d.arrival_date }} · {{ d.hotel }}</td><td>{{ d.bookings }}</td><td>{{ '%.1f'|format(d.expected) }}</td><td>{{ '%.1f'|format(d.baseline) }}</td><td>{{ d.actual if d.actual is not none else '—' }}</td></tr>{% endfor %}
 </tbody></table>{% else %}<p>No bookings in this selection were active on the previous evening.</p>{% endif %}
-<h2>Scope</h2><p>Daily forecasts count bookings active on the evening before arrival. Guests, rooms and bookings created on the arrival day are outside this forecast. A dash marks an unavailable outcome.</p>
+<h2>Limitations</h2><p>Daily forecasts count bookings active on the evening before arrival. Guests, rooms and bookings created on the arrival day are outside this forecast. A dash marks an unavailable outcome.</p>
 </body></html>

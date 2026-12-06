@@ -225,6 +225,7 @@ class PlatformTest(unittest.TestCase):
         self.assertIn("attachment", export.headers["Content-Disposition"])
         self.assertIn(b"56.9", export.content)
         self.assertIn(b"Analyst question", export.content)
+        self.assertIn(b"<h2>Limitations</h2><p>Daily forecasts", export.content)
 
 
 if __name__ == "__main__":
