@@ -1,0 +1,10 @@
+{
+  "url": "https://hotel.47.243.69.145.sslip.io/classroom-example.csv",
+  "status": 200,
+  "bytes": 1429,
+  "sha256": "ec1503cd053ead141276f20aa357fac4b3db2af2e8950ad25e7dc0212583a84a",
+  "content_disposition": "attachment; filename=classroom-example.csv",
+  "content_type": "text/csv; charset=utf-8",
+  "verified_at": "2026-12-06T00:08:04+08:00",
+  "login_required": false
+}

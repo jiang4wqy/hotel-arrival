@@ -1,0 +1,514 @@
+{
+  "namespace": "hotel-recovery-d49b1a899d",
+  "began_hk": "2026-12-06T00:12:29.624+08:00",
+  "source_role": "current profile deployment (read-only image reference)",
+  "image": "crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-profile:hk-classroom-example-v1",
+  "observations": [
+    {
+      "elapsed_s": 0.396,
+      "time_hk": "2026-12-06T00:12:39.637+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-rqkxf",
+          "uid": "e043654c-3b4b-4bc4-905a-8f6ca88069a5",
+          "ready": false,
+          "terminating": true
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 1.27,
+      "time_hk": "2026-12-06T00:12:40.507+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-rqkxf",
+          "uid": "e043654c-3b4b-4bc4-905a-8f6ca88069a5",
+          "ready": false,
+          "terminating": true
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 1.862,
+      "time_hk": "2026-12-06T00:12:41.110+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-rqkxf",
+          "uid": "e043654c-3b4b-4bc4-905a-8f6ca88069a5",
+          "ready": false,
+          "terminating": true
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 2.442,
+      "time_hk": "2026-12-06T00:12:41.661+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-rqkxf",
+          "uid": "e043654c-3b4b-4bc4-905a-8f6ca88069a5",
+          "ready": false,
+          "terminating": true
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 2.989,
+      "time_hk": "2026-12-06T00:12:42.218+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 3.545,
+      "time_hk": "2026-12-06T00:12:42.760+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 4.098,
+      "time_hk": "2026-12-06T00:12:43.322+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 4.647,
+      "time_hk": "2026-12-06T00:12:43.864+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 5.193,
+      "time_hk": "2026-12-06T00:12:44.411+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 5.744,
+      "time_hk": "2026-12-06T00:12:44.963+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 6.289,
+      "time_hk": "2026-12-06T00:12:45.512+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 6.849,
+      "time_hk": "2026-12-06T00:12:46.073+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 7.417,
+      "time_hk": "2026-12-06T00:12:46.635+08:00",
+      "ready": 1,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": false,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    },
+    {
+      "elapsed_s": 7.953,
+      "time_hk": "2026-12-06T00:12:47.170+08:00",
+      "ready": 2,
+      "pods": [
+        {
+          "name": "recovery-profile-6c9dcf686-tm64m",
+          "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+          "ready": true,
+          "terminating": false
+        },
+        {
+          "name": "recovery-profile-6c9dcf686-wglj4",
+          "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+          "ready": true,
+          "terminating": false
+        }
+      ],
+      "service_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      },
+      "survivor_http": {
+        "http": 200,
+        "role": "profile",
+        "db_check": "ok"
+      }
+    }
+  ],
+  "kubectl": [
+    {
+      "stage": "before",
+      "time_hk": "2026-12-06T00:12:39.005+08:00",
+      "command": "kubectl get pods -l app=recovery-profile -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,READY:.status.containerStatuses[0].ready,PHASE:.status.phase",
+      "stdout": "NAME                               UID                                    READY   PHASE\nrecovery-profile-6c9dcf686-rqkxf   e043654c-3b4b-4bc4-905a-8f6ca88069a5   true    Running\nrecovery-profile-6c9dcf686-wglj4   3b54c141-dc66-469c-9b6b-a9a8b0475908   true    Running"
+    },
+    {
+      "stage": "during",
+      "time_hk": "2026-12-06T00:12:39.637+08:00",
+      "command": "kubectl get pods -l app=recovery-profile -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,READY:.status.containerStatuses[0].ready,PHASE:.status.phase",
+      "stdout": "NAME                               UID                                    READY   PHASE\nrecovery-profile-6c9dcf686-rqkxf   e043654c-3b4b-4bc4-905a-8f6ca88069a5   false   Running\nrecovery-profile-6c9dcf686-tm64m   0171b114-4d05-456b-a6f6-9a93febd61f9   false   Pending\nrecovery-profile-6c9dcf686-wglj4   3b54c141-dc66-469c-9b6b-a9a8b0475908   true    Running"
+    },
+    {
+      "stage": "restored",
+      "time_hk": "2026-12-06T00:12:47.198+08:00",
+      "command": "kubectl get pods -l app=recovery-profile -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,READY:.status.containerStatuses[0].ready,PHASE:.status.phase",
+      "stdout": "NAME                               UID                                    READY   PHASE\nrecovery-profile-6c9dcf686-tm64m   0171b114-4d05-456b-a6f6-9a93febd61f9   true    Running\nrecovery-profile-6c9dcf686-wglj4   3b54c141-dc66-469c-9b6b-a9a8b0475908   true    Running"
+    }
+  ],
+  "namespace_uid": "a1de0e47-59da-4ecf-8100-bc85b7bf3ee2",
+  "shared_running_image_digest": "sha256:5a6eda06c9c65bf8d7455cef79dfafca5dbe118f97a0eca8d80824fe920d4d12",
+  "baseline": {
+    "at_hk": "2026-12-06T00:12:39.004+08:00",
+    "pods": [
+      {
+        "name": "recovery-profile-6c9dcf686-rqkxf",
+        "uid": "e043654c-3b4b-4bc4-905a-8f6ca88069a5",
+        "ready": true,
+        "terminating": false
+      },
+      {
+        "name": "recovery-profile-6c9dcf686-wglj4",
+        "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908",
+        "ready": true,
+        "terminating": false
+      }
+    ],
+    "service_http": {
+      "http": 200,
+      "role": "profile",
+      "db_check": "ok"
+    },
+    "survivor_http": {
+      "http": 200,
+      "role": "profile",
+      "db_check": "ok"
+    }
+  },
+  "victim": {
+    "name": "recovery-profile-6c9dcf686-rqkxf",
+    "uid": "e043654c-3b4b-4bc4-905a-8f6ca88069a5"
+  },
+  "survivor": {
+    "name": "recovery-profile-6c9dcf686-wglj4",
+    "uid": "3b54c141-dc66-469c-9b6b-a9a8b0475908"
+  },
+  "delete_requested_hk": "2026-12-06T00:12:39.160+08:00",
+  "replacement": {
+    "name": "recovery-profile-6c9dcf686-tm64m",
+    "uid": "0171b114-4d05-456b-a6f6-9a93febd61f9",
+    "http": {
+      "http": 200,
+      "role": "profile",
+      "db_check": "ok"
+    }
+  },
+  "recovered_s": 7.953,
+  "success": true,
+  "cleanup": {
+    "requested_hk": "2026-12-06T00:12:47.511+08:00",
+    "namespace_uid_precondition": "a1de0e47-59da-4ecf-8100-bc85b7bf3ee2",
+    "get_ignore_not_found_stdout": "",
+    "confirmed_hk": "2026-12-06T00:12:56.483+08:00",
+    "deleted": true
+  }
+}

@@ -3,16 +3,20 @@
 const el = id => document.getElementById(id);
 const pages = {
   overview: ['Overview', 'house'],
+  planning: ['Staff planning', 'calendar-days'],
   analytics: ['Analytics', 'chart-no-axes-combined'],
   assistant: ['AI Assistant', 'sparkles'],
   reports: ['Reports & Data', 'files']
 };
 const samples = [
-  ['operations-summer.csv', 'Summer operations', 'Hotel performance, channels and booking outcomes.', 'Historical bookings', ''],
+  ['operations-summer.csv', 'Summer operations', 'Hotel performance, channels and booking outcomes.', 'Historical bookings', null],
   ['city-week.csv', 'A week in Lisbon', 'Forecast arrivals at the city hotel.', 'Arrival snapshot', 'City Hotel'],
   ['resort-week.csv', 'The Algarve resort', 'Explore a week at the resort front desk.', 'Arrival snapshot', 'Resort Hotel'],
-  ['evaluation-2017.csv', 'Summer forecast replay', 'Review the seasonal holdout and compare actuals.', 'Arrival snapshot', '']
+  ['evaluation-2017.csv', 'Summer forecast replay', 'Review the seasonal holdout and compare actuals.', 'Arrival snapshot', null],
+  ['classroom-example.csv', 'Corporate bookings', '16 bookings across two hotels, 4–6 June 2017.', 'Historical bookings', '']
 ];
+const classroomExample = samples.findIndex(([file]) => file === 'classroom-example.csv');
+const downloadExample = '<a class="button soft" href="/classroom-example.csv" download="classroom-example.csv">Download example CSV</a>';
 const prompts = ['Summarise booking performance.', 'Compare booking volume by lead time.', 'Which date has the highest expected arrivals?', 'Prepare a front desk shift handover.'];
 const state = {
   batches: [], reports: [], dataset: '', profile: '', filters: {}, data: null,
@@ -21,6 +25,7 @@ const state = {
 let page = 'home', reportId = '', readVersion = 0, routeVersion = 0, noticeTimer, observer;
 const charts = [];
 let dayDetail=null;
+let planSelection = '', planFull = false, planScope = '', planResult = null;
 const nf = new Intl.NumberFormat('en-GB', {maximumFractionDigits:1});
 const dates = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -49,6 +54,12 @@ function status(message) {
 }
 async function request(url,options={}) {
   const response=await fetch(url,options);
+  if(url==='/api/profile' && response.ok) state.sessionLogin=response.headers.get('X-Hotel-Session')==='1';
+  if(response.status===401 && response.headers.get('X-Hotel-Login')==='/login') {
+    const target=location.pathname+(page==='home'?'#/overview':location.hash);
+    location.assign('/login?next='+encodeURIComponent(target));
+    throw new Error('Sign in to continue.');
+  }
   if(!response.ok) {
     const payload=await response.json().catch(()=>({}));
     const fallback=response.status===413?'This file is too large. Choose a CSV under 5 MB.':`Request failed (${response.status}). Try again.`;
@@ -131,24 +142,25 @@ function landing() {
   const span=dateRange(first,last);
   const feature=(key,title,desc,ico)=>`<a class="feature" href="#/${key}"><span class="feature-icon">${icon(ico,24)}</span><h3>${title}</h3><p>${desc}</p><span class="feature-arrow">${icon('arrow-up-right',19)}</span></a>`;
   return `<div class="landing"><header class="landing-nav"><div class="landing-width">${brand}<nav aria-label="Main navigation"><a href="#/" aria-current="page">Home</a><a href="#/overview">Overview</a><a href="#/analytics">Analytics</a></nav>${link('#/overview','Enter Platform','gold','arrow-up-right')}</div></header>
-  <main id="main-content" tabindex="-1"><section class="land-hero"><img src="/lobby.webp" alt="" fetchpriority="high"><div class="land-shade"></div><div class="landing-width land-inner"><div class="hero-text"><p class="overline"><i></i> HOTEL BUSINESS ANALYTICS</p><h1>Hotel Intelligence<br><em>Platform</em></h1><p class="intro">Understand your bookings, anticipate arrivals and plan the next front desk shift.</p><div class="hero-actions">${link('#/overview?import','Import booking CSV','gold','upload-cloud')}${k?link('#/overview','Open dashboard','glass'):exampleButton('glass')}</div></div>
+  <main id="main-content" tabindex="-1"><section class="land-hero"><picture><source media="(max-width:800px)" type="image/avif" srcset="/lobby-800.avif"><source type="image/avif" srcset="/lobby-1280.avif"><img src="/lobby.webp" alt="" width="1600" height="800" fetchpriority="high"></picture><div class="land-shade"></div><div class="landing-width land-inner"><div class="hero-text"><p class="overline"><i></i> HOTEL BUSINESS ANALYTICS</p><h1>Hotel Intelligence<br><em>Platform</em></h1><p class="intro">Understand your bookings, anticipate arrivals and plan the next front desk shift.</p><div class="hero-actions">${link('#/overview?import','Import booking CSV','gold','upload-cloud')}${k?link('#/overview','Open dashboard','glass'):exampleButton('glass')}</div></div>
   ${k?`<div class="land-preview"><div class="preview-label">${icon('activity',16)} ${sourceLabel(batch())} · Arrival outlook</div><p class="preview-batch">${escapeHtml(batch()?.name)}</p><div class="preview-number">${num(k.expected)}<small>expected arrivals in the period</small></div>
     ${first?`<div class="preview-period">${icon('calendar-days',14)} ${escapeHtml(span)}</div>`:''}
     <div class="preview-foot">${icon('map-pin',14)} <span>${escapeHtml(scopeName())}${peak?' · Peak day '+shortDate(peak.arrival_date):''}</span></div></div>`:''}</div></section>
-  ${state.error?`<div class="landing-width">${errorBox()}</div>`:''}<section id="features" class="landing-width features"><div class="feature-intro"><p class="overline dark"><i></i> THE WORKSPACE</p><h2>Explore the platform</h2></div>
+  ${state.error?`<div class="landing-width">${errorBox()}</div>`:''}<section id="features" class="landing-width features"><div class="feature-intro"><p class="overline dark"><i></i> THE WORKSPACE</p><h2>Explore the platform</h2>${downloadExample}</div>
   ${feature('analytics','Analytics','Explore booking channels, customer groups and cancellation risk.','chart-no-axes-combined')}
   ${feature('assistant','AI Assistant','Ask about performance and inspect the tools behind each answer.','sparkles')}
   ${feature('reports','Reports &amp; Data','Import booking files and save reports for the next handover.','files')}</section></main>
   <footer class="land-footer landing-width">${brand}<span>Hotel operations workspace</span></footer></div>`;
 }
 function sidebar() {
-  return `<aside class="sidebar">${brand}<nav aria-label="Workspace navigation">${Object.entries(pages).map(([key,[label,ico]])=>`<a href="#/${key}" ${page===key?'aria-current="page"':''}>${icon(ico,19)}<span>${label}</span>${page===key?'<i></i>':''}</a>`).join('')}</nav><div class="side-end"><div class="side-rule"></div><a href="/desk.html#/">${icon('book-open',17)} Arrival Desk ${icon('arrow-up-right',13)}</a><a href="#/">${icon('compass',17)} Platform home</a></div></aside>`;
+  return `<aside class="sidebar">${brand}<nav aria-label="Workspace navigation">${Object.entries(pages).map(([key,[label,ico]])=>`<a href="#/${key}" ${page===key?'aria-current="page"':''}>${icon(ico,19)}<span>${label}</span>${page===key?'<i></i>':''}</a>`).join('')}</nav><div class="side-end"><div class="side-rule"></div><a href="/desk.html#/">${icon('book-open',17)} Arrival Desk ${icon('arrow-up-right',13)}</a><a href="#/">${icon('compass',17)} Platform home</a>${state.sessionLogin?'<form method="post" action="/logout"><button class="sign-out" type="submit">Sign out</button></form>':''}</div></aside>`;
 }
 function topbar() {
   const opts=state.data?.options?.hotels || [];
   return `<header class="topbar"><div class="crumb"><a href="#/" aria-label="Platform home">${icon('hotel',17)}</a>${icon('chevron-right',13)}${pages[page][0]}</div><div class="top-controls"><label class="select-wrap">${icon('hotel',15)}<span class="sr-only">Property</span><select id="property" ${!state.data?'disabled':''}>${option('','All properties',state.filters.hotel||'')}${opts.map(h=>option(h,h,state.filters.hotel)).join('')}</select></label><label class="select-wrap"><span class="sr-only">Booking batch</span>${icon('database',15)}<select id="batch-picker" ${!state.ready||!state.batches.length?'disabled':''}>${!state.dataset?option('','Choose a booking batch',''):''}${state.batches.map(b=>option(b.id,sourceLabel(b)+' · '+batchLabel(b),state.dataset)).join('')}</select></label></div></header>`;
 }
 const banners={
+  planning:['OPERATIONS WORKSPACE','Staff planning','Compare the outlook for the same arrival day one week, three days and one day ahead.'],
   overview:['OPERATIONS WORKSPACE','Dashboard Overview','Performance, booking trends and the arrival outlook for your selected property.'],
   analytics:['BUSINESS INTELLIGENCE','Analytics','Explore booking patterns, customer segments and exposure to non-arrival risk.'],
   assistant:['ANALYSIS WORKSPACE','AI Assistant','Ask about hotel performance, forecasts and the bookings behind them.'],
@@ -196,14 +208,45 @@ function overview(data) {
   return `${filters()}${kpis(data)}<div class="overview-grid">${panel('Booking & arrival trend',span.length?shortDate(span[0])+' – '+date(span.at(-1)):'Selected period',days.length?chartFrame('trend-chart',trendTable,'Daily bookings, forecast and baseline'):empty('No matching dates','Adjust the selected filters.'),'trend-panel')}
   <section class="panel insight-panel"><p class="overline dark">${icon('sparkles',17)} OPERATIONAL INSIGHT</p><h2>Front desk outlook</h2>${busy?`<p>The busiest forecast is <strong>${num(busy.expected)} arriving bookings</strong> at ${escapeHtml(busy.hotel)} on ${escapeHtml(date(busy.arrival_date))}.</p>`:'<p>No eligible reservations in this scope.</p>'}<div class="insight-rule"></div><div class="note-stat">${icon('users',18)}<span><b>${num(k.eligible)}</b> bookings active the night before arrival</span></div>${link('#/assistant','Ask the assistant','text-link','arrow-right')}</section></div>
   <div class="secondary-grid">${groupPanel('distribution_channel','Bookings by channel','Distribution of the selected bookings','channel-chart',data.groups)}${focus}</div>
-  ${panel('Daily forecast ledger','Open a date for its forecast and handover under the current filters.',ledger(days))}`;
+  ${link('#/planning','Plan staffing 1, 3 or 7 days ahead','soft')}${panel('Daily forecast ledger','Open a date for its next-day forecast and handover under the current filters.',ledger(days))}`;
 }
 function analytics(data) {
   const risk=data.risk||[];
   const riskTable=risk.length?table(['Source row','Property','Arrival date','Lead time','Non-arrival risk'],risk.map(r=>[num(r.row),escapeHtml(r.hotel),escapeHtml(date(r.arrival_date)),`${num(r.lead_time)} days`,`<strong class="risk-rate">${pct(r.probability)}</strong>`])):empty('No eligible reservations','Change the scope or upload a booking batch with eligible reservations.');
   return `${filters(true)}${kpis(data)}<div class="analytics-grid">${groupPanel('lead_time','Non-arrival rate by lead time','Observed non-arrival rate by advance booking window','lead-chart',data.groups)}${groupPanel('distribution_channel','Bookings by channel','Share of bookings by distribution channel','channel-chart',data.groups)}${groupPanel('market_segment','Market segments','Booking volume by market segment','segment-chart',data.groups)}${groupPanel('customer_type','Customer groups','Booking volume by customer type','customer-chart',data.groups)}</div>
-  ${panel('Highest-risk reservations','Top individual bookings ranked by predicted non-arrival probability. Source row numbers exclude the CSV header.',riskTable)}
+  ${panel('Highest-risk reservations','Previous-evening forecast. Source row numbers exclude the CSV header.',riskTable+link('#/planning','Compare risks 1, 3 or 7 days ahead','text-link'))}
   ${data.notes?.length?`<details class="method"><summary>${icon('circle-help',16)} About these metrics</summary>${data.notes.map(n=>`<p>${escapeHtml(n)}</p>`).join('')}</details>`:''}`;
+}
+function planningView(data) {
+  const days = data.days || [], scopeId = JSON.stringify(scope());
+  if (planScope !== scopeId) {
+    planScope = scopeId; planResult = null;
+    planSelection = days.length ? JSON.stringify([days[0].hotel, days[0].arrival_date]) : '';
+    planFull = batch()?.example === true && batch()?.name === 'operations-summer.csv';
+  }
+  const sliced = ['market_segment','distribution_channel','customer_type'].some(k => state.filters[k]);
+  const choices = days.map(d => option(JSON.stringify([d.hotel,d.arrival_date]), date(d.arrival_date)+' · '+d.hotel, planSelection)).join('');
+  const form = days.length ? `<form id="staff-form" class="staff-controls"><label>Arrival date and hotel <select id="plan-day" aria-label="Arrival date and hotel">${choices}</select></label>
+    ${sliced ? '<p>With a segment or channel filter, only bookings in that selection are forecast.</p>' : `<label><input id="plan-full" type="checkbox" ${planFull?'checked':''}> Full hotel ledger: include an allowance for bookings made later</label>`}
+    <button type="submit" class="button navy">Compare forecasts</button></form>` : empty('No dates in this selection','Change the filters or choose another booking batch.');
+  let result = '';
+  if (planResult) {
+    const plans = [...planResult.forecasts].reverse(), totals = plans.some(f => f.total_expected != null);
+    const headers = ['Planning evening','Time before arrival','Active bookings','Expected from active bookings'];
+    if (totals) headers.push('Expected from later bookings','Expected total arrivals');
+    const rows = plans.map(f => {
+      const values = [date(f.as_of), f.horizon+' '+(f.horizon===1?'day':'days'), num(f.active), num(f.booked_expected)];
+      if (totals) values.push(num(f.later_expected), '<strong>'+num(f.total_expected)+'</strong>');
+      return values;
+    });
+    const detail = plans.map(f => `<details class="chart-values"><summary>Booking risks · ${f.horizon} ${f.horizon===1?'day':'days'} ahead</summary>${f.risk.length?table(['Source row','Days booked in advance','Predicted non-arrival'], f.risk.map(r=>[num(r.row),num(r.lead),pct(r.risk)])):'No active bookings at this cutoff.'}</details>`).join('');
+    const observed = planResult.history && totals ? `<details class="chart-values"><summary>Reveal actual arrivals</summary><p>${num(planResult.observed_in_ledger)} bookings arrived in the selected ledger.</p></details>` : '';
+    result = panel(planResult.hotel+' · '+date(planResult.arrival_date), plans.length===1?'This snapshot records only the displayed planning evening.':'Each row uses only reservations still open at the end of that planning evening.',
+      table(headers,rows)+(totals?'<p>Later bookings use historical averages for the reference hotels, by month and weekday. Figures count reservations, not people.</p>':'')+observed+detail);
+  }
+  const template = 'hotel,arrival_date,lead_time,previous_cancellations,as_of_date\nCity Hotel,2026-12-07,9,0,2026-12-06\nCity Hotel,2026-12-09,12,0,2026-12-06\nCity Hotel,2026-12-13,15,0,2026-12-06\n';
+  return filters(true)+panel('Plan an arrival day','For a full comparison, choose a booking-history CSV such as Summer operations.',form)+result+
+    `<details class="method"><summary>Using a live booking list</summary><p>Upload one evening per file. Include reservations still open that evening. The arrival date must be 1, 3 or 7 days later. Without as_of_date a snapshot covers only the previous evening. Basic snapshots use a horizon-specific logistic model; complete ledgers use boosted trees.</p><a download="staff-snapshot.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(template)}">Download snapshot example</a></details>`;
 }
 function resultTools(tools) {
   return tools?.length?`<section class="tool-results"><h3>${icon('layers',16)} Tool activity</h3>${tools.map(t=>{
@@ -247,6 +290,7 @@ function uploadPanel() {
   const u=state.upload;
   const uploadStatus=u?`<div class="validation ${u.failed?'failed':''}" role="${u.failed?'alert':'status'}">${icon(u.failed?'triangle-alert':'circle-check',16)}<span>${escapeHtml(u.message)}</span>${u.selectId?`<button type="button" class="button soft" data-batch="${escapeHtml(u.selectId)}">Open imported batch</button>`:''}</div>`:'';
   return `<section class="panel import-panel"><div class="panel-head"><div><h2>Import booking data</h2><p>Use one row per booking in a UTF-8 CSV, up to 5 MB and 25,000 bookings.</p></div>${icon('upload-cloud',24)}</div>
+  <div class="classroom-sample"><p><strong>Try a small example</strong><br>16 corporate bookings from City Hotel and Resort Hotel, 4–6 June 2017.</p><div class="report-links">${downloadExample}<button type="button" class="button text-link" data-example="${classroomExample}">Open example in dashboard ${icon('arrow-right',14)}</button></div></div>
   <form id="upload-form"><label class="drop-zone" id="drop-zone" for="csv-file">${icon('upload-cloud',28)}<strong>Drop your CSV here</strong><span id="file-label">${escapeHtml(selectedFile?.name||'or choose a file')}</span><input id="csv-file" type="file" accept=".csv,text/csv"></label>
   <div class="upload-actions"><div class="templates"><a href="/templates/arrival-snapshot.csv" download="arrival-snapshot.csv">Snapshot template</a><a href="/templates/booking-history.csv" download="booking-history.csv">History template</a></div><button class="button gold" type="submit">Import CSV ${icon('arrow-right',14)}</button></div></form>${uploadStatus}
   <details class="format-guide"><summary>Supported CSV formats</summary><p><strong>Arrival snapshot.</strong> Include hotel, arrival_date, lead_time and previous_cancellations. Add actual_arrival (0 or 1) for known outcomes.</p><p><strong>Booking history.</strong> Add status, status_date, adr, market_segment, distribution_channel and customer_type to the snapshot columns.</p><p>Use City Hotel or Resort Hotel and ISO dates (YYYY-MM-DD). Keep the column names in the template.</p></details></section>`;
@@ -310,7 +354,7 @@ function render() {
     if(dayDetail) content=dailyView();
     else if(page==='reports' && (state.ready || state.saved)) content=reports();
     else if(state.ready && (!state.dataset || choosingData())) content=onboarding();
-    else if(state.data) content=page==='overview'?overview(state.data):page==='analytics'?analytics(state.data):assistant();
+    else if(state.data) content=page==='overview'?overview(state.data):page==='analytics'?analytics(state.data):page==='planning'?planningView(state.data):assistant();
     else if(!state.error) content=loading();
     el('site').innerHTML=`<div class="workspace">${sidebar()}<div class="work-main">${topbar()}<main id="main-content" tabindex="-1">${banner()}${state.ready&&!reportId?dataScope(!dayDetail && !choosingData() && page!=='reports'):''}${errorBox()}<div class="work-content">${content}</div></main><footer class="workspace-footer">Hotel Intelligence Platform <span>Hotel business analytics</span></footer></div></div>`;
   }
@@ -325,15 +369,33 @@ function render() {
     document.querySelectorAll('#site button,#site select,#site input,#site textarea').forEach(x=>{x.disabled=true;});
     el('site').setAttribute('aria-busy','true');
   } else el('site').removeAttribute('aria-busy');
-  if(state.data && window.echarts && !dayDetail && !choosingData() && (page==='overview'||page==='analytics')) {
-    charts.push(...PlatformCharts.mount(state.data));
-    observer=new ResizeObserver(()=>charts.forEach(c=>c.resize()));
-    charts.forEach(c=>observer.observe(c.getDom()));
+  if(state.data && !dayDetail && !choosingData() && (page==='overview'||page==='analytics')) {
+    const canvas=document.querySelector('.plot');
+    const data=state.data;
+    const isCurrent=()=>canvas.isConnected && state.data===data;
+    if(canvas) loadChartLibrary().then(()=>{
+      if(!isCurrent()) return;
+      charts.push(...PlatformCharts.mount(data));
+      observer=new ResizeObserver(()=>charts.forEach(c=>c.resize()));
+      charts.forEach(c=>observer.observe(c.getDom()));
+    }).catch(()=>{if(isCurrent()) status('Charts could not load. Expand the chart data tables or refresh to retry.');});
   }
   if(focusId && el(focusId)) {
     el(focusId).focus({preventScroll:true});
     if(focusId==='question' && typeof scroll==='number') el(focusId).setSelectionRange(scroll,scroll);
   }
+}
+let chartLibrary;
+function loadChartLibrary() {
+  if(window.echarts) return Promise.resolve();
+  if(!chartLibrary) chartLibrary=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='/echarts.common.min.js?v=55974cf42cc1';
+    script.onload=resolve;
+    script.onerror=()=>{chartLibrary=null;script.remove();reject(new Error('Chart library unavailable.'));};
+    document.head.appendChild(script);
+  });
+  return chartLibrary;
 }
 let initialRequest;
 function ready() {
@@ -357,6 +419,7 @@ async function route() {
   render();
   if(focus) el('main-content')?.focus({preventScroll:true});
   window.scrollTo(0,0);
+  if(page==='home') return;
   const id=reportId;
   try {
     if(id) {
@@ -364,11 +427,34 @@ async function route() {
       if(token!==routeVersion) return;
       if(saved.status==='fulfilled') state.saved=saved.value; else announceFailure(saved.reason);
       if(workspace.status==='rejected') announceFailure(workspace.reason);
-    } else {await ready(); if(token!==routeVersion) return; if(dayDetail) await loadDayScope(token);}
+    } else {
+      await ready();
+      if(token!==routeVersion) return;
+      if(page==='overview' && query.get('example')==='0') {await useExample(0);return;}
+      if(page==='planning' && query.get('example')==='0') {
+        const sample=await ensureSample('operations-summer.csv');
+        if(token!==routeVersion) return;
+        await switchBatch(sample.id,'Resort Hotel');
+        if(token!==routeVersion) return;
+        planScope=JSON.stringify(scope());
+        const requestedDate=query.get('date');
+        const targetDate=state.data.days.some(d=>d.arrival_date===requestedDate)?requestedDate:'2017-08-10';
+        planSelection=JSON.stringify(['Resort Hotel',targetDate]);
+        planFull=true; planResult=null;
+        await compareStaffForecasts();
+      }
+      if(dayDetail) await loadDayScope(token);
+    }
   } catch(err) { if(token===routeVersion) announceFailure(err); }
   if(token===routeVersion) render();
 }
 let selectedFile=null;
+async function compareStaffForecasts() {
+  const [hotel,arrival_date]=JSON.parse(planSelection);
+  const selected=planScope, selection=planSelection;
+  const result=await json('/api/analysis/staff-plan',body({...scope(),hotel,arrival_date,full_property:planFull}));
+  if(selected===planScope && selection===planSelection) planResult=result;
+}
 function choosingData() {return new URLSearchParams(location.hash.split('?')[1]).has('import');}
 async function run(work,label='Updating workspace…') {
   if(state.busy) return;
@@ -379,10 +465,10 @@ async function run(work,label='Updating workspace…') {
 }
 async function useExample(i) {
   const [file, , , ,preferred]=samples[i];
-  const destination=['overview','analytics','assistant'].includes(page)?page:'overview';
+  const destination=['overview','planning','analytics','assistant'].includes(page)?page:'overview';
   await ready();
   const saved=await ensureSample(file);
-  await switchBatch(saved.id,preferred||state.profile);
+  await switchBatch(saved.id,preferred??state.profile);
   state.upload=null;
   location.hash='/'+destination;
   status('Official example selected.');
@@ -442,7 +528,11 @@ document.addEventListener('click',event=>{
   if(a.dataset.legacyDay) {run(()=>openDay(a.dataset.hotel,a.dataset.legacyDay),'Opening full-property replay…');return;}
   if(a.dataset.prompt!=null) {ask(prompts[Number(a.dataset.prompt)]);return;}
   if(a.dataset.followup!=null) {ask(a.dataset.followup);return;}
-  if(a.dataset.example!=null) {run(()=>useExample(Number(a.dataset.example)),'Loading sample dataset…');return;}
+  if(a.dataset.example!=null) {
+    if(page==='home') location.hash='/overview?example=0';
+    else run(()=>useExample(Number(a.dataset.example)),'Loading sample dataset…');
+    return;
+  }
   if(a.dataset.batch) {run(async()=>{
     await switchBatch(a.dataset.batch,state.profile);
     state.upload=null;
@@ -463,6 +553,11 @@ document.addEventListener('input',event=>{
 });
 document.addEventListener('change',event=>{
   const t=event.target;
+  if(t.id==='plan-day' || t.id==='plan-full') {
+    if(t.id==='plan-day') planSelection=t.value;
+    else planFull=t.checked;
+    planResult=null; render(); return;
+  }
   if(t.id==='csv-file' && t.files.length) chooseFile(t.files[0]);
   if(t.id==='batch-picker' && t.value) {
     const id=t.value;
@@ -492,8 +587,12 @@ document.addEventListener('drop',e=>{
 });
 document.addEventListener('submit',event=>{
   const form=event.target;
+  if(form.getAttribute('action')==='/logout') return;
   event.preventDefault();
   if(form.id==='ask-form') {ask(el('question').value);return;}
+  if(form.id==='staff-form') {
+    run(compareStaffForecasts,'Comparing planning evenings…');return;
+  }
   if(form.id==='filters') {
     const values=Object.fromEntries([...new FormData(form)].filter(([,v])=>v));
     if(values.date_from&&values.date_to&&values.date_from>values.date_to) {
@@ -533,4 +632,5 @@ document.addEventListener('submit',event=>{
   }
 });
 window.addEventListener('hashchange',route);
+window.addEventListener('pageshow',event=>{if(event.persisted && page!=='home') location.reload();});
 route();

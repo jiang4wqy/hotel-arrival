@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All hotels · Operations report</title>
+<style>
+*{box-sizing:border-box}body{max-width:860px;margin:48px auto;padding:0 30px;color:#172b41;font:15px/1.55 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:40px;margin:.25em 0}h2{border-bottom:1px solid #bcaa8b;padding-bottom:6px;margin-top:1.6em}.meta,small{color:#526274}.label{letter-spacing:.14em;text-transform:uppercase;color:#735b37;font-size:12px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px 9px;border-bottom:1px solid #ddd;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}p{overflow-wrap:anywhere}.answer{white-space:pre-wrap}tr{break-inside:avoid}h2{break-after:avoid}@page{margin:17mm}@media print{body{max-width:none;margin:0;padding:0}}
+th,td{overflow-wrap:anywhere}thead{display:table-header-group}@media print{table{font-size:10pt}th,td{padding:4pt 5pt}}
+</style></head><body>
+<div class="label">Hotel Intelligence · Operations report</div><h1>All hotels</h1>
+<p class="meta">classroom-example.csv · Saved 2026-12-05T16:08:44.872+00:00<br>Batch 3fd94594cce246bd898c878e7c19f9b9<br>Report 1930936726d34329bd8a61d83fe86dea</p>
+
+<p>Scheduled arrivals from 2017-06-04 through 2017-06-06.</p>
+
+<h2>Findings and handover</h2><p>All hotels · 16 bookings in the selection. 12 bookings were active on the evening before arrival. The model estimates 11.7 arrivals from those bookings. Recorded cancellations and no-shows together account for 3 bookings. Prepare for the largest expected arrival count at City Hotel on 2017-06-05 (3.9 bookings).</p>
+
+
+<table><thead><tr><th>Measure</th><th>Result</th></tr></thead><tbody>
+
+<tr><td>Bookings</td><td>16</td></tr>
+<tr><td>Active on the previous evening</td><td>12</td></tr>
+<tr><td>Actual arrivals among those active bookings</td><td>10</td></tr>
+<tr><td>Cancellations</td><td>1</td></tr>
+<tr><td>No-shows</td><td>2</td></tr>
+<tr><td>Cancellations and no-shows combined</td><td>3</td></tr>
+<tr><td>Cancellation rate</td><td>6.25%</td></tr>
+<tr><td>Combined non-arrival rate</td><td>18.75%</td></tr>
+<tr><td>Average daily rate (EUR)</td><td>81.75</td></tr></tbody></table>
+
+<p>Each percentage uses all selected bookings for its row. Cancellations count the Canceled status. Combined non-arrivals include both Canceled and No-Show. Mean ADR includes every selected booking.</p>
+
+
+<h2>Market segments</h2><table><thead><tr><th>Segment</th><th>Bookings</th><th>Cancellations</th><th>Combined non-arrivals</th><th>Mean ADR (EUR)</th></tr></thead><tbody>
+
+<tr><td>Corporate</td><td>16</td>
+<td>1 (6.2%)</td>
+<td>3 (18.8%)</td><td>81.75</td></tr>
+</tbody></table>
+
+<h2>Distribution channels</h2><table><thead><tr><th>Channel</th><th>Bookings</th><th>Cancellations</th><th>Combined non-arrivals</th><th>Mean ADR (EUR)</th></tr></thead><tbody>
+
+<tr><td>Corporate</td><td>15</td>
+<td>1 (6.7%)</td>
+<td>3 (20.0%)</td><td>82.20</td></tr>
+
+<tr><td>Direct</td><td>1</td>
+<td>0 (0.0%)</td>
+<td>0 (0.0%)</td><td>75.00</td></tr>
+</tbody></table>
+
+<h2>Customer types</h2><table><thead><tr><th>Type</th><th>Bookings</th><th>Cancellations</th><th>Combined non-arrivals</th><th>Mean ADR (EUR)</th></tr></thead><tbody>
+
+<tr><td>Transient</td><td>13</td>
+<td>1 (7.7%)</td>
+<td>3 (23.1%)</td><td>81.00</td></tr>
+
+<tr><td>Transient-Party</td><td>2</td>
+<td>0 (0.0%)</td>
+<td>0 (0.0%)</td><td>90.00</td></tr>
+
+<tr><td>Group</td><td>1</td>
+<td>0 (0.0%)</td>
+<td>0 (0.0%)</td><td>75.00</td></tr>
+</tbody></table>
+
+
+<h2>Bookings ranked by non-arrival risk</h2>
+<p>Up to ten eligible bookings, highest estimated probability first. CSV row 1 is the first booking after the header.</p>
+<table><thead><tr><th>CSV row</th><th>Property</th><th>Arrival date</th><th>Lead time (days)</th><th>Non-arrival probability</th></tr></thead><tbody>
+<tr><td>7</td><td>City Hotel</td><td>2017-06-05</td><td>4</td><td>3.84%</td></tr><tr><td>5</td><td>City Hotel</td><td>2017-06-05</td><td>5</td><td>3.69%</td></tr><tr><td>1</td><td>City Hotel</td><td>2017-06-04</td><td>18</td><td>2.84%</td></tr><tr><td>4</td><td>City Hotel</td><td>2017-06-05</td><td>5</td><td>2.63%</td></tr><tr><td>9</td><td>Resort Hotel</td><td>2017-06-05</td><td>3</td><td>2.38%</td></tr><tr><td>10</td><td>Resort Hotel</td><td>2017-06-05</td><td>3</td><td>2.38%</td></tr><tr><td>11</td><td>Resort Hotel</td><td>2017-06-05</td><td>3</td><td>2.38%</td></tr><tr><td>6</td><td>City Hotel</td><td>2017-06-05</td><td>12</td><td>2.20%</td></tr><tr><td>15</td><td>Resort Hotel</td><td>2017-06-06</td><td>13</td><td>1.79%</td></tr><tr><td>16</td><td>Resort Hotel</td><td>2017-06-06</td><td>13</td><td>1.79%</td></tr>
+</tbody></table>
+
+
+<h2>Daily arrival forecast</h2>
+
+<table><thead><tr><th>Arrival date / property</th><th>Active bookings</th><th>Forecast</th><th>Baseline</th><th>Actual</th></tr></thead><tbody>
+<tr><td>2017-06-04 · City Hotel</td><td>1</td><td>1.0</td><td>1.0</td><td>1</td></tr><tr><td>2017-06-04 · Resort Hotel</td><td>1</td><td>1.0</td><td>1.0</td><td>0</td></tr><tr><td>2017-06-05 · City Hotel</td><td>4</td><td>3.9</td><td>3.9</td><td>3</td></tr><tr><td>2017-06-05 · Resort Hotel</td><td>3</td><td>2.9</td><td>2.9</td><td>3</td></tr><tr><td>2017-06-06 · City Hotel</td><td>1</td><td>1.0</td><td>1.0</td><td>1</td></tr><tr><td>2017-06-06 · Resort Hotel</td><td>2</td><td>2.0</td><td>2.0</td><td>2</td></tr>
+</tbody></table>
+<h2>Scope</h2><p>Daily forecasts count bookings active on the evening before arrival. Guests, rooms and bookings created on the arrival day are outside this forecast. A dash marks an unavailable outcome.</p>
+</body></html>

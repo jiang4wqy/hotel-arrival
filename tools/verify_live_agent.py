@@ -1,4 +1,4 @@
-"""Verify three real DeepSeek answers through a local gateway."""
+"""Verify three real DeepSeek answers through a local Compose loopback gateway."""
 import argparse
 import json
 import math
@@ -7,7 +7,7 @@ from contextlib import closing
 from http.client import HTTPConnection
 from pathlib import Path
 
-from verify_compose_workflow import authorization, check
+from verify_uk_trial import authorization, check
 
 
 CITY, RESORT = "City Hotel", "Resort Hotel"

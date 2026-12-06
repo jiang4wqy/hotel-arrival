@@ -1,0 +1,45 @@
+Isolated deployment recovery | Hong Kong (hotel-recovery-d49b1a899d)
+Production image digest: sha256:5a6eda06c9c65bf8d7455cef79dfafca5dbe118f97a0eca8d80824fe920d4d12
+Delete request: 2026-12-06T00:12:39.160+08:00
+Deleted pod: recovery-profile-6c9dcf686-rqkxf  UID e043654c-3b4b-4bc4-905a-8f6ca88069a5
+Surviving pod: recovery-profile-6c9dcf686-wglj4  UID 3b54c141-dc66-469c-9b6b-a9a8b0475908
+Replacement: recovery-profile-6c9dcf686-tm64m  UID 0171b114-4d05-456b-a6f6-9a93febd61f9
+Observed recovery: 7.953 s
+Readiness HTTP probes (service /ready | unchanged pod /ready)
+Elapsed s     Ready pods     ClusterIP HTTP     Surviving Pod HTTP
+   0.396              1                200                    200
+   1.270              1                200                    200
+   1.862              1                200                    200
+   2.442              1                200                    200
+   2.989              1                200                    200
+   3.545              1                200                    200
+   4.098              1                200                    200
+   4.647              1                200                    200
+   5.193              1                200                    200
+   5.744              1                200                    200
+   6.289              1                200                    200
+   6.849              1                200                    200
+   7.417              1                200                    200
+   7.953              2                200                    200
+New Pod direct HTTP: {"http": 200, "role": "profile", "db_check": "ok"}
+
+[2026-12-06T00:12:39.005+08:00] before
+$ kubectl get pods -l app=recovery-profile -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,READY:.status.containerStatuses[0].ready,PHASE:.status.phase -n hotel-recovery-d49b1a899d
+NAME                               UID                                    READY   PHASE
+recovery-profile-6c9dcf686-rqkxf   e043654c-3b4b-4bc4-905a-8f6ca88069a5   true    Running
+recovery-profile-6c9dcf686-wglj4   3b54c141-dc66-469c-9b6b-a9a8b0475908   true    Running
+[2026-12-06T00:12:39.637+08:00] during
+$ kubectl get pods -l app=recovery-profile -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,READY:.status.containerStatuses[0].ready,PHASE:.status.phase -n hotel-recovery-d49b1a899d
+NAME                               UID                                    READY   PHASE
+recovery-profile-6c9dcf686-rqkxf   e043654c-3b4b-4bc4-905a-8f6ca88069a5   false   Running
+recovery-profile-6c9dcf686-tm64m   0171b114-4d05-456b-a6f6-9a93febd61f9   false   Pending
+recovery-profile-6c9dcf686-wglj4   3b54c141-dc66-469c-9b6b-a9a8b0475908   true    Running
+[2026-12-06T00:12:47.198+08:00] restored
+$ kubectl get pods -l app=recovery-profile -o custom-columns=NAME:.metadata.name,UID:.metadata.uid,READY:.status.containerStatuses[0].ready,PHASE:.status.phase -n hotel-recovery-d49b1a899d
+NAME                               UID                                    READY   PHASE
+recovery-profile-6c9dcf686-tm64m   0171b114-4d05-456b-a6f6-9a93febd61f9   true    Running
+recovery-profile-6c9dcf686-wglj4   3b54c141-dc66-469c-9b6b-a9a8b0475908   true    Running
+
+Cleanup: kubectl get namespace hotel-recovery-d49b1a899d --ignore-not-found -o name
+stdout: ''
+confirmed HK: 2026-12-06T00:12:56.483+08:00

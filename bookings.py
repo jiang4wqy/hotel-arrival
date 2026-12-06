@@ -49,8 +49,11 @@ def parse_bookings(raw):
         repeated = next(h for i, h in enumerate(headers) if h in headers[:i])
         raise ValueError(f"Duplicate column '{repeated[:80]}'. Give each column one header using the CSV template.")
     reader.fieldnames = headers
-    fields = set(headers) - {LABEL}
+    stamped = "as_of_date" in headers
+    fields = set(headers) - {LABEL, "as_of_date"}
     history = fields == set(HISTORY_FIELDS)
+    if history and stamped:
+        raise ValueError("Use as_of_date only with active booking snapshots.")
     if not history and fields != set(FEATURES):
         expected = HISTORY_FIELDS if fields.intersection(set(HISTORY_FIELDS) - set(FEATURES)) else FEATURES
         missing = [h for h in expected if h not in fields]
@@ -73,6 +76,13 @@ def parse_bookings(raw):
                 raise ValueError("hotel must be City Hotel or Resort Hotel")
             row["arrival_date"] = iso_day(row["arrival_date"], "arrival_date")
             row["lead_time"] = integer(row["lead_time"], "lead_time", 0 if history else 1)
+            if stamped:
+                stamp = iso_day(row["as_of_date"], "as_of_date")
+                days = (date.fromisoformat(row["arrival_date"]) - date.fromisoformat(stamp)).days
+                if days not in (1, 3, 7) or row["lead_time"] < days:
+                    raise ValueError("arrival_date must be 1, 3 or 7 days after as_of_date and the booking must already exist then")
+                if rows and rows[0]["as_of_date"] != stamp:
+                    raise ValueError("Use one as_of_date per snapshot file; upload other evenings separately")
             row["previous_cancellations"] = integer(row["previous_cancellations"], "previous_cancellations", 0)
             label = row.get(LABEL, "")
             if label not in ("", "0", "1"):

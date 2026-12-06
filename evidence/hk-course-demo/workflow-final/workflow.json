@@ -1,0 +1,267 @@
+{
+  "origin": "https://hotel.47.243.69.145.sslip.io",
+  "started_utc": "2026-12-05T16:17:20+00:00",
+  "observations": {
+    "prior_batch_read_only_chart_test": {
+      "batch": "3fd94594cce246bd898c878e7c19f9b9",
+      "observed": {
+        "preferred_hotel": {
+          "charts": [
+            {
+              "id": "trend-chart",
+              "series": [
+                {
+                  "name": "Bookings",
+                  "points": 3
+                },
+                {
+                  "name": "Expected arrivals",
+                  "points": 3
+                },
+                {
+                  "name": "Baseline",
+                  "points": 3
+                }
+              ],
+              "width": 779,
+              "height": 207
+            },
+            {
+              "id": "channel-chart",
+              "series": [
+                {
+                  "name": "Bookings",
+                  "points": 2
+                }
+              ],
+              "width": 710,
+              "height": 195
+            }
+          ],
+          "errors_seen": [],
+          "visible_chart_error": false
+        },
+        "all_properties": {
+          "charts": [
+            {
+              "id": "trend-chart",
+              "series": [
+                {
+                  "name": "Bookings",
+                  "points": 3
+                },
+                {
+                  "name": "Expected arrivals",
+                  "points": 3
+                },
+                {
+                  "name": "Baseline",
+                  "points": 3
+                }
+              ],
+              "width": 779,
+              "height": 207
+            },
+            {
+              "id": "channel-chart",
+              "series": [
+                {
+                  "name": "Bookings",
+                  "points": 2
+                }
+              ],
+              "width": 710,
+              "height": 195
+            }
+          ],
+          "errors_seen": [],
+          "visible_chart_error": false
+        }
+      }
+    },
+    "csv": {
+      "official_download_name": "classroom-example.csv",
+      "filename": "classroom-demo-final.csv",
+      "rows": 16,
+      "sha256": "ec1503cd053ead141276f20aa357fac4b3db2af2e8950ad25e7dc0212583a84a",
+      "hotels": {
+        "City Hotel": 8,
+        "Resort Hotel": 8
+      },
+      "status_counts": {
+        "Canceled": 1,
+        "Check-Out": 13,
+        "No-Show": 2
+      }
+    },
+    "upload_submitted_utc": "2026-12-05T16:17:31+00:00",
+    "batch_id": "fd15b4b1272846eeb809666c7162fabb",
+    "final_batch_chart_test": {
+      "charts": [
+        {
+          "id": "trend-chart",
+          "series": [
+            {
+              "name": "Bookings",
+              "points": 3
+            },
+            {
+              "name": "Expected arrivals",
+              "points": 3
+            },
+            {
+              "name": "Baseline",
+              "points": 3
+            }
+          ],
+          "width": 779,
+          "height": 207
+        },
+        {
+          "id": "channel-chart",
+          "series": [
+            {
+              "name": "Bookings",
+              "points": 2
+            }
+          ],
+          "width": 710,
+          "height": 195
+        }
+      ],
+      "errors_seen": [],
+      "visible_chart_error": false
+    },
+    "dashboard": {
+      "batch_id": "fd15b4b1272846eeb809666c7162fabb",
+      "property_filter": "",
+      "visible_metrics": [
+        "Total bookings\n16\nIn selected scope",
+        "Cancellation rate\n6.3%\n1 cancelled bookings",
+        "Average daily rate\n€81.75\nMean recorded rate · EUR",
+        "Expected arrivals\n11.7\n12 eligible reservations"
+      ]
+    },
+    "report_submitted_utc": "2026-12-05T16:17:41+00:00",
+    "report_id": "8cb87e39c1cd4c118bd629db5caeccca",
+    "raw_csv_crosscheck": {
+      "bookings": 16,
+      "canceled": 1,
+      "no_shows": 2,
+      "adr": 81.75
+    },
+    "reopened": {
+      "url": "https://hotel.47.243.69.145.sslip.io/#/reports/saved/8cb87e39c1cd4c118bd629db5caeccca",
+      "http": 200,
+      "same_json_as_created": true,
+      "dataset_id": "fd15b4b1272846eeb809666c7162fabb",
+      "report_id": "8cb87e39c1cd4c118bd629db5caeccca",
+      "kpis": {
+        "actual_arrivals": 10,
+        "adr": 81.75,
+        "baseline": 11.720147770292975,
+        "bookings": 16,
+        "canceled": 1,
+        "eligible": 12,
+        "expected": 11.714738935602396,
+        "no_shows": 2,
+        "non_arrival_rate": 0.1875,
+        "non_arrivals": 3
+      },
+      "summary": "All hotels · 16 bookings in the selection. 12 bookings were active on the evening before arrival. The model estimates 11.7 arrivals from those bookings. Recorded cancellations and no-shows together account for 3 bookings. Prepare for the largest expected arrival count at City Hotel on 2017-06-05 (3.9 bookings).",
+      "json_sha256": "01f5cdf98ff05074a68c552711ea15e13f09c6dd57dfb20277a425cdaf7e571a"
+    },
+    "browser_writes": {
+      "/api/datasets": 1,
+      "/api/analysis/business-reports": 1
+    },
+    "video": {
+      "file": "香港站终验演示.mp4",
+      "codec_name": "h264",
+      "width": 1536,
+      "height": 960,
+      "duration": "23.800000"
+    }
+  },
+  "events": [
+    {
+      "utc": "2026-12-05T16:17:24+00:00",
+      "event": "chart-preflight-passed"
+    },
+    {
+      "utc": "2026-12-05T16:17:27+00:00",
+      "event": "screenshot",
+      "filename": "01-example-download.png"
+    },
+    {
+      "utc": "2026-12-05T16:17:29+00:00",
+      "event": "download-complete"
+    },
+    {
+      "utc": "2026-12-05T16:17:30+00:00",
+      "event": "screenshot",
+      "filename": "02-selected-csv.png"
+    },
+    {
+      "utc": "2026-12-05T16:17:31+00:00",
+      "event": "upload-acknowledged",
+      "http": 201,
+      "rows": 16,
+      "name": "classroom-demo-final.csv"
+    },
+    {
+      "utc": "2026-12-05T16:17:32+00:00",
+      "event": "screenshot",
+      "filename": "03-import-confirmed.png"
+    },
+    {
+      "utc": "2026-12-05T16:17:35+00:00",
+      "event": "two-charts-no-error-confirmed"
+    },
+    {
+      "utc": "2026-12-05T16:17:35+00:00",
+      "event": "screenshot",
+      "filename": "04-dashboard-all-properties.png"
+    },
+    {
+      "utc": "2026-12-05T16:17:37+00:00",
+      "event": "screenshot",
+      "filename": "04b-dashboard-charts.png"
+    },
+    {
+      "utc": "2026-12-05T16:17:39+00:00",
+      "event": "dashboard-checked"
+    },
+    {
+      "utc": "2026-12-05T16:17:39+00:00",
+      "event": "screenshot",
+      "filename": "05-save-current-report.png"
+    },
+    {
+      "utc": "2026-12-05T16:17:41+00:00",
+      "event": "report-created",
+      "http": 201,
+      "type": "business",
+      "dataset_id": "fd15b4b1272846eeb809666c7162fabb"
+    },
+    {
+      "utc": "2026-12-05T16:17:42+00:00",
+      "event": "screenshot",
+      "filename": "06-business-report-created.png"
+    },
+    {
+      "utc": "2026-12-05T16:17:44+00:00",
+      "event": "screenshot",
+      "filename": "07-report-library-row.png"
+    },
+    {
+      "utc": "2026-12-05T16:17:46+00:00",
+      "event": "screenshot",
+      "filename": "08-reopened-same-report.png"
+    },
+    {
+      "utc": "2026-12-05T16:17:48+00:00",
+      "event": "verified"
+    }
+  ]
+}

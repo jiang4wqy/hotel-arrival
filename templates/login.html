@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classroom sign in · Hotel Intelligence</title>
+  <link rel="stylesheet" href="/platform.css?v=20261205-login">
+</head>
+<body class="login-page">
+  <main class="login-panel">
+    <a class="login-back" href="/">← Hotel Intelligence</a>
+    <h1>Classroom sign in</h1>
+    <form action="/login" method="post">
+      <input type="hidden" name="next" value="{{ target }}">
+      <label>Username<input type="text" name="username" autocomplete="username" required autofocus></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      {% if error %}<p role="alert" class="login-error">{{ error }}</p>{% endif %}
+      <button class="button gold" type="submit">Enter workspace</button>
+    </form>
+  </main>
+</body>
+</html>

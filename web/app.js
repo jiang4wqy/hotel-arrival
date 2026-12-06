@@ -33,6 +33,10 @@ function notice(text = '', error = false) {
 
 async function api(path, options = {}) {
   const response = await fetch(path, options);
+  if(response.status===401 && response.headers.get('X-Hotel-Login')==='/login') {
+    location.assign('/login?next='+encodeURIComponent(location.pathname+location.hash));
+    throw new Error('Sign in to continue.');
+  }
   if (!response.ok) {
     let reason = '';
     if (response.headers.get('content-type')?.includes('application/json')) {

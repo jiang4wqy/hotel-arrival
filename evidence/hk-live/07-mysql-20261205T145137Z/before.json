@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-05T14:51:42+00:00",
+  "namespace": "hotel-arrival",
+  "mysql_pod_uid": "fb2cd373-5696-43f1-ae1b-edce86ebf676",
+  "pvc": {
+    "name": "mysql-data-hotel-mysql-0",
+    "uid": "09ad7956-7d64-42a1-be0d-c9709b918e86",
+    "phase": "Bound",
+    "pv": "pvc-09ad7956-7d64-42a1-be0d-c9709b918e86",
+    "capacity": "2Gi",
+    "class": "local-path"
+  },
+  "services": {
+    "profile": {
+      "role": "profile",
+      "database": "hotel_profile",
+      "records": 1,
+      "records_sha256": "723a261a697710e15f99feea73f06a8bd5ac4a26252e9296895b6d9b27e0d442",
+      "cross_database_reads_denied": [
+        "analysis",
+        "datasets"
+      ]
+    },
+    "datasets": {
+      "role": "datasets",
+      "database": "hotel_datasets",
+      "records": 2,
+      "records_sha256": "49e7b703a78e29deaf81643a28ef4827db6d70e0dcd1392ac87d1a4f6fa47121",
+      "cross_database_reads_denied": [
+        "analysis",
+        "profile"
+      ]
+    },
+    "analysis": {
+      "role": "analysis",
+      "database": "hotel_analysis",
+      "records": 4,
+      "records_sha256": "d732131182faf87d0c80c26fc586e975b54ef0b70600e1237a2e92019a34b4e4",
+      "cross_database_reads_denied": [
+        "datasets",
+        "profile"
+      ]
+    }
+  }
+}

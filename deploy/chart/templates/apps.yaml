@@ -24,7 +24,7 @@ spec:
           ports:
             - {name: http, containerPort: 8000}
           envFrom:
-            - secretRef: {name: hotel-demo-access}
+            - secretRef: {name: {{ $.Values.accessSecret | default "hotel-demo-access" | quote }}}
           env:
             - {name: ROLE, value: "{{ $role }}"}
             - name: DATABASE_URL
@@ -37,14 +37,17 @@ spec:
                 secretKeyRef: {name: hotel-analysis-deepseek, key: DEEPSEEK_API_KEY, optional: true}
             {{- end }}
           startupProbe:
-            httpGet: {path: /health, port: http}
+            httpGet: {path: /live, port: http}
             failureThreshold: 36
             periodSeconds: 5
           readinessProbe:
-            httpGet: {path: /health, port: http}
+            httpGet: {path: /ready, port: http}
+            failureThreshold: 1
+            timeoutSeconds: 4
             periodSeconds: 5
           livenessProbe:
-            httpGet: {path: /health, port: http}
+            httpGet: {path: /live, port: http}
+            timeoutSeconds: 3
             periodSeconds: 30
           securityContext:
             allowPrivilegeEscalation: false

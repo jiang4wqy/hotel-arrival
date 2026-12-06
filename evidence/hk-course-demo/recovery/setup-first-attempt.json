@@ -1,0 +1,18 @@
+{
+  "namespace": "hotel-recovery-fff63211d5",
+  "began_hk": "2026-12-06T00:10:09.019+08:00",
+  "source_role": "current profile deployment (read-only image reference)",
+  "image": "crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-profile:hk-classroom-example-v1",
+  "observations": [],
+  "kubectl": [],
+  "namespace_uid": "fd14f95d-2abb-4f81-9301-c91b39ef81b1",
+  "success": false,
+  "error": "2 ready pods not established",
+  "cleanup": {
+    "requested_hk": "2026-12-06T00:11:15.684+08:00",
+    "namespace_uid_precondition": "fd14f95d-2abb-4f81-9301-c91b39ef81b1",
+    "get_ignore_not_found_stdout": "",
+    "confirmed_hk": "2026-12-06T00:11:22.980+08:00",
+    "deleted": true
+  }
+}

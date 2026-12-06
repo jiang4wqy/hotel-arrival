@@ -1,0 +1,140 @@
+{
+  "origin": "https://hotel.47.243.69.145.sslip.io",
+  "started_utc": "2026-12-05T16:08:29+00:00",
+  "observations": {
+    "csv": {
+      "filename": "classroom-example.csv",
+      "rows": 16,
+      "sha256": "ec1503cd053ead141276f20aa357fac4b3db2af2e8950ad25e7dc0212583a84a",
+      "hotels": {
+        "City Hotel": 8,
+        "Resort Hotel": 8
+      },
+      "status_counts": {
+        "Canceled": 1,
+        "Check-Out": 13,
+        "No-Show": 2
+      }
+    },
+    "upload_submitted_utc": "2026-12-05T16:08:37+00:00",
+    "batch_id": "3fd94594cce246bd898c878e7c19f9b9",
+    "dashboard": {
+      "batch_id": "3fd94594cce246bd898c878e7c19f9b9",
+      "property_filter": "",
+      "visible_metrics": [
+        "Total bookings\n16\nIn selected scope",
+        "Cancellation rate\n6.3%\n1 cancelled bookings",
+        "Average daily rate\n€81.75\nMean recorded rate · EUR",
+        "Expected arrivals\n11.7\n12 eligible reservations"
+      ]
+    },
+    "report_submitted_utc": "2026-12-05T16:08:44+00:00",
+    "report_id": "1930936726d34329bd8a61d83fe86dea",
+    "raw_csv_crosscheck": {
+      "bookings": 16,
+      "canceled": 1,
+      "no_shows": 2,
+      "adr": 81.75
+    },
+    "reopened": {
+      "url": "https://hotel.47.243.69.145.sslip.io/#/reports/saved/1930936726d34329bd8a61d83fe86dea",
+      "http": 200,
+      "same_json_as_created": true,
+      "dataset_id": "3fd94594cce246bd898c878e7c19f9b9",
+      "report_id": "1930936726d34329bd8a61d83fe86dea",
+      "kpis": {
+        "actual_arrivals": 10,
+        "adr": 81.75,
+        "baseline": 11.720147770292975,
+        "bookings": 16,
+        "canceled": 1,
+        "eligible": 12,
+        "expected": 11.714738935602396,
+        "no_shows": 2,
+        "non_arrival_rate": 0.1875,
+        "non_arrivals": 3
+      },
+      "summary": "All hotels · 16 bookings in the selection. 12 bookings were active on the evening before arrival. The model estimates 11.7 arrivals from those bookings. Recorded cancellations and no-shows together account for 3 bookings. Prepare for the largest expected arrival count at City Hotel on 2017-06-05 (3.9 bookings).",
+      "json_sha256": "2dff8db492cd7a950e14703f08c6e27d1f1979009e47f773e7f1322ceeae46f6"
+    },
+    "browser_writes": {
+      "/api/datasets": 1,
+      "/api/analysis/business-reports": 1
+    },
+    "video": {
+      "file": "香港站课堂演示.mp4",
+      "codec_name": "h264",
+      "width": 1536,
+      "height": 960,
+      "duration": "21.400000"
+    }
+  },
+  "events": [
+    {
+      "utc": "2026-12-05T16:08:33+00:00",
+      "event": "screenshot",
+      "filename": "01-example-download.png"
+    },
+    {
+      "utc": "2026-12-05T16:08:35+00:00",
+      "event": "download-complete"
+    },
+    {
+      "utc": "2026-12-05T16:08:35+00:00",
+      "event": "screenshot",
+      "filename": "02-selected-csv.png"
+    },
+    {
+      "utc": "2026-12-05T16:08:37+00:00",
+      "event": "upload-acknowledged",
+      "http": 201,
+      "rows": 16,
+      "name": "classroom-example.csv"
+    },
+    {
+      "utc": "2026-12-05T16:08:38+00:00",
+      "event": "screenshot",
+      "filename": "03-import-confirmed.png"
+    },
+    {
+      "utc": "2026-12-05T16:08:41+00:00",
+      "event": "screenshot",
+      "filename": "04-dashboard-all-properties.png"
+    },
+    {
+      "utc": "2026-12-05T16:08:42+00:00",
+      "event": "dashboard-checked"
+    },
+    {
+      "utc": "2026-12-05T16:08:43+00:00",
+      "event": "screenshot",
+      "filename": "05-save-current-report.png"
+    },
+    {
+      "utc": "2026-12-05T16:08:44+00:00",
+      "event": "report-created",
+      "http": 201,
+      "type": "business",
+      "dataset_id": "3fd94594cce246bd898c878e7c19f9b9"
+    },
+    {
+      "utc": "2026-12-05T16:08:45+00:00",
+      "event": "screenshot",
+      "filename": "06-business-report-created.png"
+    },
+    {
+      "utc": "2026-12-05T16:08:47+00:00",
+      "event": "screenshot",
+      "filename": "07-report-library-row.png"
+    },
+    {
+      "utc": "2026-12-05T16:08:50+00:00",
+      "event": "screenshot",
+      "filename": "08-reopened-same-report.png"
+    },
+    {
+      "utc": "2026-12-05T16:08:51+00:00",
+      "event": "verified"
+    }
+  ]
+}

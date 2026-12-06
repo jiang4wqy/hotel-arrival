@@ -1,0 +1,6 @@
+External HTTPS, certificate validated for hotel.47.243.69.145.sslip.io, TCP target 47.243.69.145:443
+PASS profile: HTTP 200, SHA-256 450a4ae2cbc96995510419652e4f1a862933054f7ef2bc4f7379a8071684431f
+PASS dataset: HTTP 200, SHA-256 b8c38589e2c846e6038bce2f11d317df3d63add8dd883a46e5f80f47e6eda057
+PASS report: HTTP 200, SHA-256 501e791500fc024b3b72a1a9d455de76425fb9cac43e93d151701206b7aa6550
+Profile: Resort Hotel; batch 6ecc606cc8254c55bd0eb765da79ad38, 656 bookings
+Report e1744ab219864565af3ef856d0523c12, 7 days. https://hotel.47.243.69.145.sslip.io/#/reports/saved/e1744ab219864565af3ef856d0523c12

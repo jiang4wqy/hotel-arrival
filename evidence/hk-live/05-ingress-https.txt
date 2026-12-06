@@ -1,0 +1,25 @@
+Ingress routes and public HTTPS
+47.243.69.145 | 2026-12-05 22:49:48 UTC+8
+
+$ kubectl -n hotel-arrival get ingress hotel-arrival
+NAME            CLASS     HOSTS                          ADDRESS         PORTS     AGE
+hotel-arrival   traefik   hotel.47.243.69.145.sslip.io   192.168.0.133   80, 443   57s
+
+$ HTTP paths from kubectl -n hotel-arrival get ingress hotel-arrival -o json
+PATH                 SERVICE          PORT
+/                    profile          8000
+/api/analysis        analysis         8000
+/api/datasets        datasets         8000
+/api/profile         profile          8000
+
+$ kubectl -n kube-system get deployments traefik
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+traefik   1/1     1            1           9m48s
+
+$ HTTPS GET https://hotel.47.243.69.145.sslip.io/ (classroom credentials omitted)
+TCP destination     47.243.69.145:443
+TLS protocol        TLSv1.3
+Certificate name    hotel.47.243.69.145.sslip.io (verified)
+Issuer              YE1
+Valid until (UTC)   Mar  5 13:38:13 2027 GMT
+HTTP status         401 Unauthorized

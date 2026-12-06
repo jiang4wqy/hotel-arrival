@@ -1,0 +1,23 @@
+{
+  "source": "Hotel booking demand datasets, Antonio, de Almeida and Nunes (2019)",
+  "doi": "10.1016/j.dib.2018.11.126",
+  "source_project_file": "web/operations-summer.csv",
+  "filter": {
+    "market_segment": "Corporate",
+    "arrival_from": "2017-06-04",
+    "arrival_through": "2017-06-06"
+  },
+  "source_project_rows": 15885,
+  "all_matching_rows": 16,
+  "all_fields_and_order_equal": true,
+  "properties": {
+    "City Hotel": 8,
+    "Resort Hotel": 8
+  },
+  "status": {
+    "Check-Out": 13,
+    "No-Show": 2,
+    "Canceled": 1
+  },
+  "csv_sha256": "ec1503cd053ead141276f20aa357fac4b3db2af2e8950ad25e7dc0212583a84a"
+}

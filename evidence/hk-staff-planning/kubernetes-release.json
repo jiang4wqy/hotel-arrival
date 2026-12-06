@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-12-06T15:22:10+08:00",
+  "helm_revision": 7,
+  "helm_status": "deployed",
+  "roles": {
+    "analysis": {
+      "image": "crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-analysis:hk-staff-planning-20261206-v1",
+      "digest": "crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-analysis@sha256:bfc154fe676d437b771c7a4a83216d0d46f6f869ae3b9cdd11cd1f3daea906c1",
+      "ready": 1
+    },
+    "datasets": {
+      "image": "crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-datasets:hk-staff-planning-20261206-v1",
+      "digest": "crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-datasets@sha256:264e317c6689d1c0dd8ffcdaec8e48025551cf8cf24306c5be4c9663bd9bc4fa",
+      "ready": 1
+    },
+    "profile": {
+      "image": "crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-profile:hk-staff-planning-20261206-v1",
+      "digest": "crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-profile@sha256:6136595e84177166caa2fb5735d60e3ffd513e970e12f912e26fb6e2922cc6b6",
+      "ready": 1
+    }
+  },
+  "mysql_ready": 1,
+  "pvc_phase": "Bound",
+  "pvc_uid": "09ad7956-7d64-42a1-be0d-c9709b918e86",
+  "host": "hotel.47.243.69.145.sslip.io"
+}

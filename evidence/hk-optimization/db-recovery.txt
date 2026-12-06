@@ -1,0 +1,15 @@
+2026-12-05T15:42:44+00:00 HK single-node private trial; available at start 5546 MiB RAM, 32714 MiB disk
+2026-12-05T15:42:44+00:00 isolated Namespace hotel-readiness-trial-95dd11772c uid a217a98d-a175-4f25-872a-1e846fc41d06
+2026-12-05T15:42:45+00:00 app image: crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-profile:hk-20261205-v2-ui
+2026-12-05T15:42:45+00:00 MySQL image: mysql:8.4@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+2026-12-05T15:42:49+00:00 cold start with empty database service: /live=200 /ready=503 PodReady=False profile_uid=20f60a06-62ad-4870-bf2a-ebbfd8a85bec restarts=0
+2026-12-05T15:43:10+00:00 initial database available: /live=200 /ready=200 PodReady=True profile_uid=20f60a06-62ad-4870-bf2a-ebbfd8a85bec restarts=0
+2026-12-05T15:43:16+00:00 database offline after pod deletion: /live=200 /ready=503 PodReady=False profile_uid=20f60a06-62ad-4870-bf2a-ebbfd8a85bec restarts=0
+2026-12-05T15:43:52+00:00 database offline across liveness interval: /live=200 /ready=503 PodReady=False profile_uid=20f60a06-62ad-4870-bf2a-ebbfd8a85bec restarts=0
+2026-12-05T15:44:12+00:00 database available again: /live=200 /ready=200 PodReady=True profile_uid=20f60a06-62ad-4870-bf2a-ebbfd8a85bec restarts=0
+2026-12-05T15:44:12+00:00 PASS standalone database startup/recovery; no application data or public ingress
+2026-12-05T15:44:24+00:00 Cleanup confirmed (exact namespace UID deleted).
+
+Sampled profile imageID while the trial Pod was serving:
+NAME      UID                                    IMAGE_ID                                                                                                                                                                  RESTARTS
+profile   20f60a06-62ad-4870-bf2a-ebbfd8a85bec   crpi-jtscbcqopbu6ph6b.cn-hangzhou.personal.cr.aliyuncs.com/bnbu-hotel-groupc-2026/hotel-profile@sha256:6a29936591f4ce8c61ab277a7f39923104b689d3e2789969931171e26b410bd3   0

@@ -1,0 +1,24 @@
+Hong Kong  2026-12-06T00:00:17+08:00
+
+$ kubectl -n hotel-arrival get hpa hotel-analysis
+NAME             REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+hotel-analysis   Deployment/analysis   cpu: 74%/65%   1         3         1          79m
+
+$ kubectl -n hotel-arrival get deploy analysis
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+analysis   2/2     2            2           79m
+
+$ kubectl -n hotel-arrival get pods -l app=hotel-analysis -o wide
+NAME                        READY   STATUS    RESTARTS   AGE   IP           NODE                      NOMINATED NODE   READINESS GATES
+analysis-57b6cfd7f5-4pvc8   1/1     Running   0          24m   10.42.0.19   izj6cayboi9wrrqxbfmez1z   <none>           <none>
+analysis-57b6cfd7f5-jt8pb   1/1     Running   0          12s   10.42.0.26   izj6cayboi9wrrqxbfmez1z   <none>           <none>
+
+$ kubectl -n hotel-arrival top pods -l app=hotel-analysis
+NAME                        CPU(cores)   MEMORY(bytes)   
+analysis-57b6cfd7f5-4pvc8   74m          78Mi
+
+$ kubectl -n hotel-arrival get events --field-selector involvedObject.name=hotel-analysis --sort-by=.lastTimestamp
+LAST SEEN   TYPE      REASON                         OBJECT                                   MESSAGE
+24m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/hotel-analysis   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+24m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/hotel-analysis   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+12s         Normal    SuccessfulRescale              horizontalpodautoscaler/hotel-analysis   New size: 2; reason: cpu resource utilization (percentage of request) above target

@@ -1,10 +1,16 @@
 # Hotel Intelligence Platform｜酒店预订经营分析
 
-运营人员可以上传历史预订台账，比较取消、爽约、房价和渠道，再用到店前夜的有效订单预测接待量。AI 助手能用中文或英文查询当前批次，展示计算依据，并将回答保存为可重开的报告。每行代表一笔预订。
+运营人员可以上传酒店预订台账，比较取消、爽约、房价和渠道。在 Staff planning 中选择一个到店日，可以分别查看提前 7 天、3 天和 1 天时的预测，用来排初班、调整支援和确认次日安排。每行代表一笔预订。AI 助手能用中文或英文查询当前批次，并将回答保存为可重开的报告。
 
-[本机网站](http://127.0.0.1:8765/) · [模型与数据](data/README.md) · [Docker、ECS 与 Helm 部署](DEPLOY.md) · [课程作业要求](https://ispace.bnbu.edu.cn/mod/assign/view.php?id=393099) · [项目计划与验收](PROJECT_PLAN.md) · [香港站验收证据](evidence/hong-kong/README.md) · [Group C 贡献声明模板](docs/GROUP_C_CONTRIBUTIONS.md) · [AI 使用披露模板](docs/AI_USE_DISCLOSURE_TEMPLATE.md)
+本次演示使用[香港课堂站](https://hotel.47.243.69.145.sslip.io/)。首页可直接浏览，进入工作区后用课堂账号登录，同一浏览器可记住登录七天。香港 ECS 将于北京时间 2026 年 12 月 10 日 16:00 自动释放。
+
+[直接演示 2017 年 8 月 11 日度假酒店排班](https://hotel.47.243.69.145.sslip.io/#/planning?example=0&date=2017-08-11)。提前 7 天预计 35.5 笔到店，提前 3 天为 32.7 笔，前一晚为 31.5 笔。点击 **Reveal actual arrivals** 可对照当天实际的 30 笔。完整酒店台账下的合计包含对后续新订房的估算；按单一渠道或客群筛选时，只显示当时已订的订单。
+
+[本机网站](http://127.0.0.1:8765/) · [模型与数据](data/README.md) · [Docker、ECS 与 Helm 部署](DEPLOY.md) · [课程作业要求](https://ispace.bnbu.edu.cn/mod/assign/view.php?id=393099)
 
 [首页实景](evidence/hotel-intelligence-home.png) · [经营总览](evidence/hotel-intelligence-overview.png) · [已保存报告](evidence/hotel-intelligence-briefing.png)
+
+[作业最终文件](submission/) · [项目计划与验收](PROJECT_PLAN.md) · [香港部署证据](evidence/hong-kong/README.md) · [组员分工](docs/GROUP_C_CONTRIBUTIONS.md) · [AI 使用记录](docs/AI_USE_DISCLOSURE_TEMPLATE.md)
 
 ## 在本机打开
 
@@ -26,13 +32,13 @@ macOS 或 Linux 在同一目录运行下面的命令。Python 不叫 `python3.12
 
 ## DeepSeek 本机凭据
 
-在项目目录运行 `./tools/deepseek.ps1 Save` 可输入或轮换密钥。Windows 用当前账户加密保存到 `%LOCALAPPDATA%/HotelArrivalDesk/deepseek-key.dpapi`。运行 `./tools/deepseek.ps1 Check` 可通过 DeepSeek 官方模型列表验证凭据。准备启动本机演示或 Docker Compose 时，在同一 PowerShell 窗口运行 `./tools/deepseek.ps1 Load`，启动器会将 `DEEPSEEK_API_KEY` 传给分析服务。macOS 或 Linux 先在同一终端运行 `read -rs HOTELARRIVAL_DEEPSEEK_API_KEY && export HOTELARRIVAL_DEEPSEEK_API_KEY`，粘贴密钥后回车（不会显示也不会写进命令历史），再启动 `./tools/start_desk.sh`。模型服务地址为 [DeepSeek 官方 API](https://api-docs.deepseek.com/)。
+在项目目录运行 `./tools/deepseek.ps1 Save` 可输入或轮换密钥。Windows 用当前账户加密保存到 `%LOCALAPPDATA%/HotelArrivalDesk/deepseek-key.dpapi`。运行 `./tools/deepseek.ps1 Check` 可通过 DeepSeek 官方模型列表验证凭据。准备启动本机演示或 Docker Compose 时，在同一 PowerShell 窗口运行 `./tools/deepseek.ps1 Load`，启动器会将 `DEEPSEEK_API_KEY` 传给分析服务。macOS/Linux 可在同一终端先运行 `read -rs HOTELARRIVAL_DEEPSEEK_API_KEY && export HOTELARRIVAL_DEEPSEEK_API_KEY`，输入后回车。模型服务地址为 [DeepSeek 官方 API](https://api-docs.deepseek.com/)。
 
 ## 课堂演示
 
-1. 在首页点 **Enter Platform**。首次进入时可上传自己的 CSV，或点 **Use official example** 使用两家酒店 2017 年 6–8 月共 15,885 条历史预订。工作区会显示来源和日期范围。上传页面提供历史台账和前夜快照两个可下载模板，单文件上限为 5 MiB、25,000 笔。
+1. 在首页点 **Download example CSV**，保存[16 笔企业预订示例](web/classroom-example.csv)。点 **Enter Platform** 进入工作区，在 **Import booking data** 选择该文件，点 **Import CSV**。选 **All properties** 可核对这 16 笔预订，平均房价为 €81.75。要直接浏览同一组记录，点 **Open example in dashboard**。单文件上限为 5 MiB、25,000 笔。
 2. 在 **Analytics** 切换酒店、日期或市场细分，比较不同组的预订笔数、取消和未到店情况。严格取消只包含 Canceled，未正常到店包含 Canceled 与 No-Show。平均房价为所选记录 ADR 的简单平均，单位为欧元。
-3. 在 **AI Assistant** 选城市酒店，问“2017 年 8 月 10 日预计有多少笔预订到店？”。该日的 103 笔历史预订中，58 笔在前夜仍有效，模型预计 56.9 笔到店。回答附工具输出和实际筛选范围。两家酒店比较时应先选择全部酒店。
+3. 要分析完整夏季记录，先导入 **Use official example** 的 15,885 笔预订。在 **AI Assistant** 选城市酒店，问“2017 年 8 月 10 日预计有多少笔预订到店？”。该日的 103 笔历史预订中，58 笔在前夜仍有效，模型预计 56.9 笔到店。回答附工具输出和实际筛选范围。两家酒店比较时应先选择全部酒店。
 4. 在 **Reports & Data** 上传新 CSV、切换批次，或重开刚保存的报告。可下载独立 HTML，或通过打印另存 PDF。样例包含[历史预订台账](web/operations-summer.csv)和[前夜交班快照](web/city-week.csv)。原始逐笔名单只在本机或项目服务器处理。
 
 **连续追问示例**　在夏季样例选 **Resort Hotel**，问“明天预计有多少订了房却不来的？”，再问“今天”。助手会解释当日是否有记录，提供实际有订单的日期。点 **2017-08-31**，可查看 42 笔前夜有效预订的预计未到店数和工具计算依据。预计未到店涵盖临时取消和爽约；查询当天登记为 No-Show 的订单会得到另一项统计。更换酒店或批次会开始新的对话。
@@ -60,15 +66,11 @@ macOS 或 Linux 在同一目录运行下面的命令。Python 不叫 `python3.12
 
 ## 验证与云端验收
 
-[服务间数据传输与工程取舍](docs/ANALYSIS_DATA_TRANSFER_NOTES.md)
-
 ```powershell
 py -3.12 -B tools/verify_platform.py
 py -3.12 -B tools/verify_operations.py
 py -3.12 -B tools/test_assistant.py
 ```
-
-macOS 或 Linux 把 `py -3.12` 换成 `python3.12`。
 
 此测试创建三个临时服务，真实上传样例，交叉验证有标签与无标签的预测，并重启后读回原报告。复现实验所需的原始数据、训练入口、版本与划分见 [数据说明](data/README.md)。
 
@@ -77,3 +79,5 @@ macOS 或 Linux 把 `py -3.12` 换成 `python3.12`。
 本机已用三个单独构建的 Docker 镜像和 Nginx 网关完成同一批次的 HTTP 验证。复测脚本为 `tools/verify_gateway.py`，在设置项目演示账号环境变量后，以 Compose 本地地址为参数运行。[本地验收证据](evidence/local-check.md)
 
 上 ECS 后需另行保存 ACR digest、公网 HTTPS 工作流、Helm 与 MySQL 迁移，以及 HPA 扩容和副本恢复的运行证据。**第二个公网入口**留到第一阶段验收后补：同一域名分别通过两个 IP 调出同一批次，核验后才能在课程报告中列为完成。凭据、云端配置秘密和本地运行数据库留在项目目录以外。
+
+[服务间数据传输与工程取舍](docs/ANALYSIS_DATA_TRANSFER_NOTES.md)

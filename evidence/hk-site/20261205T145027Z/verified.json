@@ -1,0 +1,104 @@
+{
+  "checked_at": "2026-12-05T14:50:27.502157+00:00",
+  "origin": "https://hotel.47.243.69.145.sslip.io",
+  "transport": {
+    "host": "hotel.47.243.69.145.sslip.io",
+    "ip": "47.243.69.145",
+    "tls": "TLSv1.3",
+    "expires": "Mar  5 13:38:13 2027 GMT",
+    "issuer": "YE1"
+  },
+  "anonymous_profile_http": 401,
+  "migration": {
+    "profile": {
+      "path": "/api/profile",
+      "http": 200,
+      "sha256": "450a4ae2cbc96995510419652e4f1a862933054f7ef2bc4f7379a8071684431f"
+    },
+    "dataset": {
+      "path": "/api/datasets/6ecc606cc8254c55bd0eb765da79ad38",
+      "http": 200,
+      "sha256": "b8c38589e2c846e6038bce2f11d317df3d63add8dd883a46e5f80f47e6eda057"
+    },
+    "report": {
+      "path": "/api/analysis/reports/e1744ab219864565af3ef856d0523c12",
+      "http": 200,
+      "sha256": "501e791500fc024b3b72a1a9d455de76425fb9cac43e93d151701206b7aa6550"
+    }
+  },
+  "assistant": [
+    {
+      "question": "Compare the booking counts by hotel for this entire batch. Give the count for each hotel.",
+      "status": "ok",
+      "mode": "deepseek",
+      "model": "deepseek-flash",
+      "answer": "2017-08-07 – 2017-08-13 · sample 656 bookings\nbookings (highest first) — City Hotel 418 (n=418), Resort Hotel 238 (n=238).\n\nCity Hotel has the highest bookings among the selected groups. Compare booking volume by hotel for this batch when planning front-desk staffing.",
+      "tool_names": [
+        "compare_groups"
+      ],
+      "verified": true,
+      "result": {
+        "count": 656,
+        "dimension": "hotel",
+        "groups": 2,
+        "metric": "bookings",
+        "observed_from": "2017-08-07",
+        "observed_to": "2017-08-13",
+        "order": "highest",
+        "rows": [
+          {
+            "bookings": 418,
+            "label": "City Hotel",
+            "value": 418
+          },
+          {
+            "bookings": 238,
+            "label": "Resort Hotel",
+            "value": 238
+          }
+        ],
+        "scope": {
+          "dataset_id": "6ecc606cc8254c55bd0eb765da79ad38"
+        },
+        "tied_for_first": 1
+      }
+    },
+    {
+      "question": "For City Hotel on 2017-08-10, how many bookings were expected to arrive?",
+      "status": "ok",
+      "mode": "deepseek",
+      "model": "deepseek-flash",
+      "answer": "City Hotel · 2017-08-10 · sample 58 bookings\nAcross 58 eligible bookings, expected arrivals total 56.9 bookings.\n2017-08-10 · City Hotel — 56.9 expected arrivals.\n\nThe arrival forecast covers bookings still active the previous evening. Review the expected arrival forecast for that date when staffing the front desk.",
+      "tool_names": [
+        "arrival_forecast"
+      ],
+      "verified": true,
+      "result": {
+        "count": 58,
+        "eligible": 58,
+        "expected": 56.941508875706795,
+        "expected_non_arrivals": 1.0584911242932051,
+        "metric": "expected",
+        "observed_from": "2017-08-10",
+        "observed_to": "2017-08-10",
+        "order": "highest",
+        "rows": [
+          {
+            "arrival_date": "2017-08-10",
+            "baseline": 56.323558726328486,
+            "eligible": 58,
+            "expected": 56.941508875706795,
+            "expected_non_arrivals": 1.0584911242932051,
+            "hotel": "City Hotel"
+          }
+        ],
+        "scope": {
+          "dataset_id": "6ecc606cc8254c55bd0eb765da79ad38",
+          "date_from": "2017-08-10",
+          "date_to": "2017-08-10",
+          "hotel": "City Hotel"
+        }
+      }
+    }
+  ]
+}

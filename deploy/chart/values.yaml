@@ -9,6 +9,7 @@ mysql:
   storageClass: ""
 ingress:
   enabled: true
+  compressAssets: false
   className: traefik
   host: ""
   tlsSecret: hotel-tls

@@ -1,0 +1,14 @@
+{
+  "source": "SQLite",
+  "profile_hotel": "Resort Hotel",
+  "dataset_id": "6ecc606cc8254c55bd0eb765da79ad38",
+  "dataset_name": "demo.csv",
+  "booking_rows": 656,
+  "report_id": "e1744ab219864565af3ef856d0523c12",
+  "report_days": 7,
+  "sha256": {
+    "profile": "450a4ae2cbc96995510419652e4f1a862933054f7ef2bc4f7379a8071684431f",
+    "dataset": "b8c38589e2c846e6038bce2f11d317df3d63add8dd883a46e5f80f47e6eda057",
+    "report": "501e791500fc024b3b72a1a9d455de76425fb9cac43e93d151701206b7aa6550"
+  }
+}

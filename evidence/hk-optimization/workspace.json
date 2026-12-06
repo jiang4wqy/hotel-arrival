@@ -1,0 +1,76 @@
+{
+  "time": "2026-12-05T15:38:41.747360+00:00",
+  "workload": "login, profile, batches, saved report, overview of all 656 bookings",
+  "summary": {
+    "sessions": 16,
+    "succeeded": 16,
+    "median_ms": 2434.5,
+    "p95_ms": 2578
+  },
+  "results": [
+    {
+      "ok": true,
+      "total_ms": 2345
+    },
+    {
+      "ok": true,
+      "total_ms": 2546
+    },
+    {
+      "ok": true,
+      "total_ms": 2449
+    },
+    {
+      "ok": true,
+      "total_ms": 2578
+    },
+    {
+      "ok": true,
+      "total_ms": 2424
+    },
+    {
+      "ok": true,
+      "total_ms": 2560
+    },
+    {
+      "ok": true,
+      "total_ms": 2488
+    },
+    {
+      "ok": true,
+      "total_ms": 2543
+    },
+    {
+      "ok": true,
+      "total_ms": 2266
+    },
+    {
+      "ok": true,
+      "total_ms": 2207
+    },
+    {
+      "ok": true,
+      "total_ms": 2445
+    },
+    {
+      "ok": true,
+      "total_ms": 2528
+    },
+    {
+      "ok": true,
+      "total_ms": 2314
+    },
+    {
+      "ok": true,
+      "total_ms": 2214
+    },
+    {
+      "ok": true,
+      "total_ms": 2243
+    },
+    {
+      "ok": true,
+      "total_ms": 2384
+    }
+  ]
+}

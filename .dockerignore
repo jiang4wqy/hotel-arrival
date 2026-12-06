@@ -6,8 +6,10 @@
 !web/**
 !templates/
 !templates/report.html
+!templates/login.html
 !data/
 !data/model.json
+!data/staff-model.json
 !data/demo.csv
 !deploy/
 !deploy/migrate.py

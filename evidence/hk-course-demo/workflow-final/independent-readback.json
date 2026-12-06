@@ -1,0 +1,13 @@
+{
+  "observed_hk": "2026-12-06T00:18:47+08:00",
+  "dataset_id": "fd15b4b1272846eeb809666c7162fabb",
+  "report_id": "8cb87e39c1cd4c118bd629db5caeccca",
+  "csv_rows": 16,
+  "database_api_rows": 16,
+  "compared_in_original_order": true,
+  "all_normalized_fields_equal": true,
+  "csv_sha256": "ec1503cd053ead141276f20aa357fac4b3db2af2e8950ad25e7dc0212583a84a",
+  "normalized_rows_sha256": "038372d57dcffc0c13c763d1ad70e60994a22f171d34c8e73e8e24e5b2c15010",
+  "saved_report_sha256": "01f5cdf98ff05074a68c552711ea15e13f09c6dd57dfb20277a425cdaf7e571a",
+  "independent_get_matches_original_report": true
+}

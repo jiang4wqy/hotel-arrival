@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-05T16:18:07+00:00",
+  "batch_id": "fd15b4b1272846eeb809666c7162fabb",
+  "report_id": "8cb87e39c1cd4c118bd629db5caeccca",
+  "html_export": {
+    "path": "/api/analysis/reports/8cb87e39c1cd4c118bd629db5caeccca/export",
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "filename": "business-report.html",
+    "bytes": 5793,
+    "sha256": "0646f62d8a256ab91cd21ccc40cb0e42e658123b8f72ef38b20bfbed9f975498",
+    "opened_as_local_file_offline": true,
+    "js_enabled": false,
+    "network_resources_requested": 0,
+    "verified_bookings": 16,
+    "verified_adr_eur": 81.75,
+    "credential_pattern_screened": true
+  },
+  "profile": {
+    "method": "GET",
+    "path": "/api/profile",
+    "http": 200,
+    "saved_hotel": "Resort Hotel",
+    "ui_default_property": "Resort Hotel",
+    "selected_batch_label": "Uploaded CSV · classroom-demo-final.csv",
+    "selected_batch_id": "fd15b4b1272846eeb809666c7162fabb",
+    "visible_bookings": 8,
+    "mutations_after_login": 0,
+    "screenshot": "09-profile-preference.png"
+  }
+}

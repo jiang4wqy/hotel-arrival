@@ -1,0 +1,17 @@
+hotel,arrival_date,lead_time,previous_cancellations,status,status_date,adr,market_segment,distribution_channel,customer_type
+City Hotel,2017-06-04,18,0,Check-Out,2017-06-05,75,Corporate,Corporate,Transient
+Resort Hotel,2017-06-04,25,0,No-Show,2017-06-04,76,Corporate,Corporate,Transient
+City Hotel,2017-06-05,0,0,Check-Out,2017-06-07,67,Corporate,Corporate,Transient
+City Hotel,2017-06-05,5,1,Check-Out,2017-06-06,65,Corporate,Corporate,Transient
+City Hotel,2017-06-05,5,0,Check-Out,2017-06-06,95,Corporate,Corporate,Transient
+City Hotel,2017-06-05,12,1,Check-Out,2017-06-08,125,Corporate,Corporate,Transient
+City Hotel,2017-06-05,4,0,Canceled,2017-06-05,65,Corporate,Corporate,Transient
+Resort Hotel,2017-06-05,0,0,Check-Out,2017-06-07,75,Corporate,Corporate,Transient
+Resort Hotel,2017-06-05,3,0,Check-Out,2017-06-07,75,Corporate,Corporate,Transient
+Resort Hotel,2017-06-05,3,0,Check-Out,2017-06-06,75,Corporate,Corporate,Group
+Resort Hotel,2017-06-05,3,0,Check-Out,2017-06-06,75,Corporate,Corporate,Transient
+City Hotel,2017-06-06,0,0,No-Show,2017-06-06,120,Corporate,Corporate,Transient
+City Hotel,2017-06-06,20,6,Check-Out,2017-06-09,65,Corporate,Corporate,Transient
+Resort Hotel,2017-06-06,0,0,Check-Out,2017-06-07,75,Corporate,Direct,Transient
+Resort Hotel,2017-06-06,13,0,Check-Out,2017-06-07,90,Corporate,Corporate,Transient-Party
+Resort Hotel,2017-06-06,13,0,Check-Out,2017-06-07,90,Corporate,Corporate,Transient-Party

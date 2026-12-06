@@ -36,7 +36,8 @@ def demo_values():
     password = os.environ.get("DEMO_PASSWORD") or getpass.getpass("Demo password: ")
     if not user or not password or ":" in user:
         raise SystemExit("Choose a nonempty username without a colon and a nonempty password.")
-    return {"DEMO_USER": user, "DEMO_PASSWORD": password}
+    return {"DEMO_USER": user, "DEMO_PASSWORD": password,
+            "HOTEL_SESSION_KEY": os.environ.get("HOTEL_SESSION_KEY") or secrets.token_urlsafe(48)}
 
 
 def db_values(role):

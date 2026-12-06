@@ -1,6 +1,6 @@
 # Hotel Arrival · 部署与验收
 
-课程完整版的部署目标是在专用 ECS 的 K3s 集群中运行三个应用和 MySQL，通过 Kubernetes Ingress 提供 HTTPS。应用分别提供 `/api/profile`、`/api/datasets`、`/api/analysis`，首页由 profile 提供。每个服务监听容器端口 8000，只访问自己的数据库。分析服务通过已认证的 HTTP 请求读取批次。评阅入口使用独立的项目账号。应用自身的 `GET /health` 供容器健康探针使用。
+香港课堂站运行在 4 vCPU、8 GiB 的 ECS 上。HTTPS 经 Traefik 进入单节点 K3s，profile、datasets、analysis 各自提供 API、镜像、Deployment、Service 和独立逻辑库。香港集群从杭州个人版 ACR 拉取镜像。MySQL 8.4.13 使用 2 GiB PVC。
 
 ## 1. 本地 Docker / SQLite
 
@@ -18,14 +18,24 @@ docker compose ps
 
 ## 2. 云端前置条件
 
-- 一台可管理的专用 Linux ECS、一个已许可使用的 ACR 命名空间和三个仓库。低并发试跑可从 2 vCPU、4 GiB 起步。本次课堂演示使用 4 vCPU、8 GiB，为 Linux、K3s 和扩缩容留余量。按实际节点与 Pod 的峰值调整。数据库用 K3s 本地持久卷，系统盘要留出镜像、数据库和日志空间。
+### 香港课堂站（当前演示入口）
+
+同学使用单独分发的课堂账号访问[香港酒店平台](https://hotel.47.243.69.145.sslip.io/)。Traefik Ingress 将 HTTPS 请求路由到三个应用服务，数据保存在香港 ECS 的 MySQL 持久卷上。实例的自动释放时间为北京时间 2026 年 12 月 10 日 16:00。
+
+正式站逐服务版本与发布步骤见[香港部署说明](deploy/hk/README.md)。
+
+### 课程完整版（ECS / K3s）
+
+12 月 6 日已验收 ACR 拉取、Helm、MySQL 迁移与恢复、HTTPS Ingress、HPA 扩缩容以及报告回读。
+
+- 一台可管理的专用 Linux ECS、一个已许可使用的 ACR 命名空间和三个仓库。低并发试跑可从 2 vCPU、4 GiB 起步，课堂环境使用 4 vCPU、8 GiB，按实际 Pod 指标调整。数据库用 K3s 本地持久卷，系统盘要留出镜像、数据库和日志空间。
 - 一套可用的单节点 K3s，启用 Traefik、local-path 存储供应器和 metrics-server；操作终端有 `kubectl`、Helm 3、Python 3。使用更换过域名或入口的旧服务器前先核对端口占用。Kubernetes 管理入口仅限管理网络，本项目的 MySQL 不开放公网端口。[K3s 安装要求](https://docs.k3s.io/installation/requirements)
 - 单独的项目域名或子域名，第一阶段设 **一个 A 记录** 指向此 ECS。为该域名准备受信任的 TLS 完整证书链和私钥，可使用已有通配符证书或云证书服务签发的证书。证书私钥放在项目外。公网开放 HTTPS 443，不需要将本机 Docker 的 8080 对外开放。
 - 下列云端示例使用 Bash。先用 `kubectl config current-context` 和 `kubectl get nodes -o wide` 核对目标集群。确认一个节点 Ready、`kubectl get storageclass` 存在默认存储类、`kubectl top nodes` 能读取指标。单节点无法证明整机故障时仍能提供服务。
 
 ## 3. 构建并发布 ACR 镜像
 
-从 ACR 控制台复制**当前实例的登录域名**和已授权的命名空间。下面的变量由操作人填入，不向公开仓库存凭据。用 Docker 登录 ACR。标签取本次项目版本号，同一次演示的三个仓库使用同一标签；改代码后换新标签。跨架构构建时按 ECS 的架构指定平台。
+从 ACR 控制台复制**当前实例的登录域名**和已授权的命名空间。下面的变量由操作人填入，不向公开仓库存凭据。用 Docker 登录 ACR。标签取本次项目版本号，以下自行重建示例可给三个仓库使用同一新标签，复刻课堂版本应分别指定正式标签；改代码后换新标签。跨架构构建时按 ECS 的架构指定平台。
 
 ```bash
 set -e
@@ -104,7 +114,7 @@ helm upgrade hotel-arrival deploy/chart "${COMMON[@]}" --wait --timeout 12m
 
 确认三次输出中的 `verified` 行数有实际记录，保存脱敏的迁移日志，再用浏览器打开 `https://你的项目域名`，用云端评阅账号查同一批次和简报。三个服务共用一个私有演示账号；主管偏好使用固定的资料记录，管理账号口令独立保存于 Secret。脚本只插入不存在的记录，逐条核对原文。遇到同编号内容冲突会回滚本次数据事务。保留任一数据库中的已有独立记录。
 
-用匿名样本和 Docker MySQL 实测的迁移、冲突回滚及权限隔离结果见 [本地迁移验证](evidence/mysql-local.md)。
+用匿名样本和 Docker MySQL 实测的迁移、冲突回滚及权限隔离结果见 [本地迁移验证](deploy/check_mysql_local.py)。
 
 ## 5. 课程证据和恢复测试
 
@@ -115,7 +125,7 @@ helm upgrade hotel-arrival deploy/chart "${COMMON[@]}" --wait --timeout 12m
 | 1–2 容器与 ACR | 保存本地容器、ACR 的三个独立仓库、镜像 digest、集群正在运行的 Deployment 镜像。 |
 | 3 Helm 与 MySQL | 保存 Helm release、绑定的 PVC、三个迁移计数。登录同一账号重新打开云端报告，与本地快照对照。 |
 | 4 三个服务与 Ingress | 用另一个网络通过 HTTPS 完成资料、上传、看板和生成报告；保存去标识化的截图和各服务名。 |
-| 5 HPA 与恢复 | `kubectl -n hotel-arrival get hpa hotel-analysis -w` 和 `kubectl -n hotel-arrival get pod -l app=hotel-analysis -w` 分开观察。对自己演示环境的分析生成接口发起短时、限量的并发请求，观察副本数及 CPU；结束后等待恢复。另测试删除一个 analysis Pod，由 Deployment 自动补回；重开已有报告。保存真实时间、旧/新 Pod 名和可访问性。 |
+| 5 HPA 与恢复 | `kubectl -n hotel-arrival get hpa hotel-analysis -w` 和 `kubectl -n hotel-arrival get pod -l app=hotel-analysis -w` 分开观察。对自己演示环境的分析生成接口发起短时、限量的并发请求，观察副本数及 CPU；结束后等待恢复。本次另在隔离空间删除一个 profile Pod，观察 Deployment 补回副本。保存真实时间、旧/新 Pod 名和可访问性。 |
 | 6 第二入口（后续） | 第一阶段一个 ECS 入口。提交前再让两个经授权、可用的公网入口共同解析到同一域名。用 DNS 查询记录两个 IP，再分别执行 `curl --resolve "$HOSTNAME_PROJECT:443:$IP" -u "$DEMO_USER" "https://$HOSTNAME_PROJECT/api/datasets"`，交互输入口令，核对同一批次。只有两次验收都完成才标为实测。 |
 
 CPU HPA 的目标是申请值的 65%，默认容许 1–3 个副本。短请求未触发扩容时，先核对 metrics-server、Pod 资源申请及观察时间；不把仅创建 HPA 当作扩容证据。删除一个受控副本能展示 Pod 恢复，但 MySQL、控制平面与这台 ECS 仍有单点。演示结束后按教师评阅窗口保留可访问性和最小云资源。

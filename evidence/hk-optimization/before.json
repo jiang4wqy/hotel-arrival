@@ -1,0 +1,216 @@
+{
+  "time": "2026-12-05T15:30:19.346112+00:00",
+  "origin": "https://hotel.47.243.69.145.sslip.io",
+  "concurrency": 16,
+  "mode": "before",
+  "cold": [
+    {
+      "status": 200,
+      "ms": 24687,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 24318,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 28079,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 20600,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 27317,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 32037,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 28113,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 30971,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 23692,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 24075,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 28257,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 25519,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 18661,
+      "transfer_bytes": 1350596,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 22712,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 24808,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 22901,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    }
+  ],
+  "repeat": [
+    {
+      "status": 200,
+      "ms": 23153,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 30074,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 26329,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 30577,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 28181,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 30218,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 27258,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 31167,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 29623,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 27263,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 22878,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 26811,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 21784,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 30198,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 21797,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    },
+    {
+      "status": 200,
+      "ms": 24297,
+      "transfer_bytes": 1350163,
+      "chart_loaded": true
+    }
+  ],
+  "cold_summary": {
+    "success": 16,
+    "median_ms": 24747.5,
+    "p95_ms": 32037,
+    "median_asset_bytes": 1350163.0,
+    "chart_loaded": 16
+  },
+  "repeat_summary": {
+    "success": 16,
+    "median_ms": 27260.5,
+    "p95_ms": 31167,
+    "median_asset_bytes": 1350163.0,
+    "chart_loaded": 16
+  }
+}

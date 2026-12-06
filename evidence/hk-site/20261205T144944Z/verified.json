@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-05T14:49:44.695585+00:00",
+  "origin": "https://hotel.47.243.69.145.sslip.io",
+  "transport": {
+    "host": "hotel.47.243.69.145.sslip.io",
+    "ip": "47.243.69.145",
+    "tls": "TLSv1.3",
+    "expires": "Mar  5 13:38:13 2027 GMT",
+    "issuer": "YE1"
+  },
+  "anonymous_profile_http": 401,
+  "migration": {
+    "profile": {
+      "path": "/api/profile",
+      "http": 200,
+      "sha256": "450a4ae2cbc96995510419652e4f1a862933054f7ef2bc4f7379a8071684431f"
+    },
+    "dataset": {
+      "path": "/api/datasets/6ecc606cc8254c55bd0eb765da79ad38",
+      "http": 200,
+      "sha256": "b8c38589e2c846e6038bce2f11d317df3d63add8dd883a46e5f80f47e6eda057"
+    },
+    "report": {
+      "path": "/api/analysis/reports/e1744ab219864565af3ef856d0523c12",
+      "http": 200,
+      "sha256": "501e791500fc024b3b72a1a9d455de76425fb9cac43e93d151701206b7aa6550"
+    }
+  }
+}

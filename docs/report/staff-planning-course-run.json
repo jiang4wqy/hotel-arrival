@@ -1,0 +1,12 @@
+{
+  "course_application": "BA3073 take-home AI Learning Assistant",
+  "run_id": "2170215f-3998-4bd4-a55a-a7ee8036686c",
+  "status": "succeeded",
+  "sections": [
+    1,
+    2,
+    5,
+    6
+  ],
+  "sha256": "ad4ad4d8c74d57fab38be7d69722c088b563950a21d3de64ac4cb0066ac3e229"
+}

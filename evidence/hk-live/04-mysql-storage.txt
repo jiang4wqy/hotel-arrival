@@ -1,0 +1,20 @@
+MySQL service data and persistent storage
+47.243.69.145 | 2026-12-05 22:49:48 UTC+8
+
+$ kubectl -n hotel-arrival get statefulset hotel-mysql
+NAME          READY   AGE
+hotel-mysql   1/1     8m33s
+
+$ kubectl -n hotel-arrival get pvc
+NAME                       STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data-hotel-mysql-0   Bound    pvc-09ad7956-7d64-42a1-be0d-c9709b918e86   2Gi        RWO            local-path     <unset>                 8m33s
+
+$ kubectl -n hotel-arrival get service hotel-mysql
+NAME          TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)    AGE
+hotel-mysql   ClusterIP   None         <none>        3306/TCP   8m33s
+
+$ SELECT VERSION(), DATABASE(), COUNT(*) FROM records  [from each service]
+MYSQL VERSION   SERVICE DATABASE     RECORD ROWS
+8.4.13          hotel_profile        1
+8.4.13          hotel_datasets       2
+8.4.13          hotel_analysis       2

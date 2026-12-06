@@ -1,0 +1,16 @@
+{
+  "target_host": "hotel.47.243.69.145.sslip.io",
+  "entry": "local TCP 127.0.0.1:443 with real hostname SNI and trusted TLS through Traefik; external WAN bandwidth excluded",
+  "workload": "/api/analysis/overview",
+  "booking_rows_per_success": 656,
+  "started_at_hk": "2026-12-05T23:58:57+08:00",
+  "last_sample_hk": "2026-12-06T00:06:56+08:00",
+  "max_workers": 8,
+  "started": 808,
+  "succeeded": 808,
+  "failed": 0,
+  "peak_ready": 3,
+  "load_cut_elapsed_s": 134.0,
+  "first_baseline_ready_observed_after_withdrawal_s": 330.5,
+  "errors": {}
+}

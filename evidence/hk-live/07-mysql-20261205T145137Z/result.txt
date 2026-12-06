@@ -1,0 +1,9 @@
+Original Pod UID recorded at 2026-12-05T14:51:42+00:00. The original hotel-mysql-0 Pod was deleted once.
+pod/hotel-mysql-0 condition met
+PASS profile: 1 records unchanged, two cross-schema reads denied
+PASS datasets: 2 records unchanged, two cross-schema reads denied
+PASS analysis: 4 records unchanged, two cross-schema reads denied
+PASS replacement MySQL Pod uses the same Bound PVC and PV
+Changed MySQL Pod UID: fb2cd373-5696-43f1-ae1b-edce86ebf676 -> 8405f087-0a49-4c0a-931a-48d1909dab62
+Same PVC: mysql-data-hotel-mysql-0 / 09ad7956-7d64-42a1-be0d-c9709b918e86 / 2Gi; class local-path
+Same PV: pvc-09ad7956-7d64-42a1-be0d-c9709b918e86

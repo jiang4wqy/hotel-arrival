@@ -1,0 +1,39 @@
+{
+  "verified_at": "2026-12-06T15:22:01+08:00",
+  "url": "https://hotel.47.243.69.145.sslip.io/#/planning?example=0&date=2017-08-11",
+  "https_and_login_return": true,
+  "http_status": 200,
+  "hotel": "Resort Hotel",
+  "arrival_date": "2017-08-11",
+  "actual_bookings": 30,
+  "forecasts": [
+    {
+      "active": 29,
+      "as_of": "2017-08-10",
+      "booked_expected": 28.649845281931437,
+      "horizon": 1,
+      "later_expected": 2.8162686724174204,
+      "total_expected": 31.466113954348856
+    },
+    {
+      "active": 28,
+      "as_of": "2017-08-08",
+      "booked_expected": 27.443796761311663,
+      "horizon": 3,
+      "later_expected": 5.223508836524301,
+      "total_expected": 32.66730559783596
+    },
+    {
+      "active": 29,
+      "as_of": "2017-08-04",
+      "booked_expected": 27.967016740473735,
+      "horizon": 7,
+      "later_expected": 7.556073357177923,
+      "total_expected": 35.52309009765166
+    }
+  ],
+  "all_three_risk_views": true,
+  "full_ledger_toggle": true,
+  "mobile_width": 390,
+  "matches_local": true
+}

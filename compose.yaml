@@ -5,6 +5,7 @@ x-app: &app
 x-access: &access
   DEMO_USER: ${DEMO_USER:?set DEMO_USER for the demo}
   DEMO_PASSWORD: ${DEMO_PASSWORD:?set DEMO_PASSWORD before starting}
+  HOTEL_SESSION_KEY: ${HOTEL_SESSION_KEY:-}
 
 services:
   profile:

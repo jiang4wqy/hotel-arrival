@@ -1,5 +1,15 @@
 # Hotel arrival data and model
 
+## Staff planning at 1, 3 and 7 days
+
+In **Staff planning**, choose the same hotel and arrival date for all three forecasts. At the end of each planning evening, a booking is visible only if it already existed and had not yet been canceled. Full ledgers use a separate gradient-boosted tree classifier for each horizon, using the hotel, lead time, previous cancellations, arrival month and weekday, market segment, distribution channel and customer type. Historical replays assume the commercial fields had their recorded values at booking; this dataset does not track changes to those fields.
+
+For a complete property ledger, the optional total adds expected arrivals from bookings yet to be made. This allowance uses historical late-booking arrivals for the reference hotel, month and weekday, with sparse groups pulled towards the hotel's weekday average. Disable it for partial imports. Segment filters automatically disable it. The result counts arriving reservations; it does not give guest counts, check-in times or a required number of employees.
+
+For a live snapshot, add `as_of_date` to the basic snapshot header below. Use one observation evening per file, with arrival dates 1, 3 or 7 days later. Each date supports only its recorded horizon. Without the commercial fields, the planner uses a logistic model trained for that horizon. An undated legacy snapshot supports its original one-day horizon.
+
+Training uses outcomes resolved before 25 May 2017. [Backtest results](staff-evaluation.json) cover both hotels and all 92 arrival dates from June through August, with the same late-booking allowance for both models. Total-arrival mean absolute error for 1, 3 and 7 days was respectively **2.10, 3.32 and 3.92 reservations per hotel-day**, compared with **2.15, 3.39 and 3.89** for the logistic comparison. These results describe the reference hotels. Rebuild the three models with `python tools/train_staff_planner.py PATH_TO_ORIGINAL_ZIP`.
+
 The reference data are the two original booking files published by Nuno Antonio, Ana de Almeida and Luis Nunes in *Hotel booking demand datasets* (Data in Brief, 2019). H1 contains 40,060 resort-hotel bookings and H2 contains 79,330 city-hotel bookings. Expected arrivals span July 2015 through August 2017. The authors removed customer and hotel identifiers. [Article and data dictionary](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/) · [Original CSV archive](https://ars.els-cdn.com/content/image/1-s2.0-S2352340918315191-mmc2.zip)
 
 ## Upload a snapshot
@@ -21,6 +31,8 @@ Each line represents one booking that existed and was still active at the end of
 ### Historical booking ledger
 
 [Summer booking history](../web/operations-summer.csv) contains **all 15,885 reservations** with scheduled arrivals from June 1 through August 31, 2017. The original archive contributes 10,655 city and 5,230 resort records. The extract keeps repeated, identical-looking rows because each source row represents a booking. The training script also rebuilds this ledger from the checksum-verified publication archive.
+
+For a short upload exercise, download the [classroom example CSV](../web/classroom-example.csv). It contains every row in this ledger with market segment `Corporate` and scheduled arrival from 4 through 6 June 2017 inclusive. All ten source columns are preserved. There are 16 bookings (eight at each hotel), with 13 check-outs, one cancellation and two no-shows.
 
 The history CSV keeps the four snapshot input columns and adds the six required columns below. Historical `lead_time` can be zero for a booking made on its arrival date. The importer derives `actual_arrival` from status and checks any supplied label against it.
 

@@ -1,0 +1,14 @@
+2026-12-06T00:06:19+08:00
+NAME             REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+hotel-analysis   Deployment/analysis   cpu: 1%/65%   1         3         2          85m
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+analysis   2/2     2            2           85m
+NAME                        READY   STATUS    RESTARTS   AGE
+analysis-57b6cfd7f5-4pvc8   1/1     Running   0          30m
+analysis-57b6cfd7f5-dx92r   1/1     Running   0          5m43s
+LAST SEEN   TYPE      REASON                         OBJECT                                   MESSAGE
+30m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/hotel-analysis   failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+30m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/hotel-analysis   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+6m14s       Normal    SuccessfulRescale              horizontalpodautoscaler/hotel-analysis   New size: 2; reason: cpu resource utilization (percentage of request) above target
+5m44s       Normal    SuccessfulRescale              horizontalpodautoscaler/hotel-analysis   New size: 3; reason: cpu resource utilization (percentage of request) above target
+28s         Normal    SuccessfulRescale              horizontalpodautoscaler/hotel-analysis   New size: 2; reason: All metrics below target

@@ -211,6 +211,13 @@ def exercise(page, url, width):
         expect(kpi(page, "Total bookings")).to_have_text("4")
         expect(page.locator(".scope-caption").first).to_contain_text(label)
         expect(page.locator(".scope-caption").first).to_contain_text("Uploaded CSV")
+        page.locator("#property").select_option("")
+        expect(kpi(page, "Total bookings")).to_have_text("5")
+        for plot in ("#trend-chart", "#channel-chart"):
+            expect(page.locator(plot + " canvas").first).to_be_visible()
+        expect(page.locator("#toast")).not_to_contain_text("Charts could not load")
+        page.locator("#property").select_option("City Hotel")
+        expect(kpi(page, "Total bookings")).to_have_text("4")
         navigate(page, "Reports & Data")
         page.locator('[data-example="0"]').click()
         expect(kpi(page, "Total bookings")).to_have_text("10,655")

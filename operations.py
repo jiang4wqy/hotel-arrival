@@ -1,6 +1,7 @@
 """Booking outcomes for the whole ledger, and a forecast for its prior-evening subset."""
 import heapq
 from collections import defaultdict
+from datetime import date, timedelta
 from statistics import mean
 
 from analysis_model import forecast, load_model, predict_probability
@@ -13,6 +14,8 @@ LEAD_BANDS = ("Same day", "1–7 days", "8–30 days", "31–90 days", "91+ days
 
 def is_eligible(row):
     """A booking must exist and still be open at the end of the previous date."""
+    if row.get("as_of_date"):
+        return (date.fromisoformat(row["arrival_date"]) - date.fromisoformat(row["as_of_date"])).days == 1
     return row["lead_time"] >= 1 and (
         "status" not in row or row["status"] == "Check-Out" or row["status_date"] >= row["arrival_date"]
     )

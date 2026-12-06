@@ -13,11 +13,12 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import requests
-from flask import Flask, jsonify, make_response, render_template, request, send_from_directory
-from sqlalchemy import text
+from flask import Flask, jsonify, make_response, redirect, render_template, request, send_from_directory
+from itsdangerous import BadSignature, URLSafeTimedSerializer
+from sqlalchemy.exc import OperationalError, SQLAlchemyError
 from werkzeug.exceptions import BadRequest, HTTPException, NotFound, ServiceUnavailable, UnprocessableEntity
 
-from bookings import HOTELS, MAX_FILE_BYTES, MAX_REQUEST_BYTES, parse_bookings
+from bookings import HOTELS, MAX_FILE_BYTES, MAX_REQUEST_BYTES, iso_day, parse_bookings
 from store import Store
 
 ROOT = Path(__file__).resolve().parent
@@ -27,7 +28,14 @@ if ROLE not in ("profile", "datasets", "analysis"):
 USER, PASSWORD = os.environ["DEMO_USER"], os.environ["DEMO_PASSWORD"]
 if not USER or not PASSWORD:
     raise RuntimeError("Configure nonempty demo credentials.")
+SESSION_COOKIE = "hotel_class_session"
+SESSION_AGE = 7 * 24 * 60 * 60
+session_key = os.environ.get("HOTEL_SESSION_KEY")
+if session_key and len(session_key) < 32:
+    raise RuntimeError("Configure a shared session key of at least 32 characters.")
+signer = URLSafeTimedSerializer(session_key, salt="hotel-class-login") if session_key else None
 if ROLE == "analysis":
+    from staff_planning import staff_plan
     from analysis_model import forecast, load_model
     from assistant import answer_question
     from operations import analyze, is_eligible, normalize_filters
@@ -63,27 +71,60 @@ def valid_id(value):
 
 def same_origin():
     origin = request.headers.get("Origin")
-    return not origin or urlsplit(origin).netloc.lower() == request.host.lower()
+    return request.headers.get("Sec-Fetch-Site") != "cross-site" and (
+        not origin or urlsplit(origin).netloc.lower() == request.host.lower())
+
+
+def credentials_match(user, password):
+    return (hmac.compare_digest((user or "").encode(), USER.encode())
+            and hmac.compare_digest((password or "").encode(), PASSWORD.encode()))
+
+
+def signed_in():
+    if not signer:
+        return False
+    try:
+        return signer.loads(request.cookies.get(SESSION_COOKIE, ""), max_age=SESSION_AGE) == USER
+    except BadSignature:
+        return False
+
+
+def workspace_target(value):
+    # Accept only the two local application shells and their hash routes.
+    if value and re.fullmatch(r"/(?:desk\.html)?(?:#/[A-Za-z0-9?&=/%_.+~-]*)?", value):
+        return value
+    return "/#/overview"
+
+
+def cacheable_asset():
+    return (request.endpoint == "assets" and
+            Path(request.view_args["asset"]).suffix in {".css", ".js", ".svg", ".webp", ".avif", ".woff2"})
 
 
 @app.before_request
 def guard():
-    if request.path == "/health":
-        return None
     if request.method not in ("GET", "HEAD", "OPTIONS") and not same_origin():
         return fail("This request must originate from the hotel platform.", 403)
+    if (request.path in ("/health", "/live", "/ready") or request.endpoint in {"home", "login", "logout"}
+            or cacheable_asset() or (request.endpoint == "assets" and request.view_args["asset"] in
+                                     {"desk.html", "index.html", "classroom-example.csv"})):
+        return None
     auth = request.authorization
-    if not (auth and auth.type == "basic"
-            and hmac.compare_digest((auth.username or "").encode(), USER.encode())
-            and hmac.compare_digest((auth.password or "").encode(), PASSWORD.encode())):
+    if not (signed_in() or (auth and auth.type == "basic" and credentials_match(auth.username, auth.password))):
         response, status = fail("Sign in with the project demo account.", 401)
-        response.headers["WWW-Authenticate"] = 'Basic realm="Hotel arrival desk", charset="UTF-8"'
+        if signer:
+            response.headers["X-Hotel-Login"] = "/login"
+        else:
+            response.headers["WWW-Authenticate"] = 'Basic realm="Hotel arrival desk", charset="UTF-8"'
         return response, status
 
 
 @app.after_request
 def headers(response):
-    response.headers["Cache-Control"] = "no-store"
+    if request.endpoint == "profile" and request.cookies.get(SESSION_COOKIE) and response.status_code == 200:
+        response.headers["X-Hotel-Session"] = "1"
+    response.headers["Cache-Control"] = ("public, max-age=300" if cacheable_asset() and
+                                         response.status_code in (200, 206, 304) else "no-store")
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "same-origin"
     return response
@@ -96,14 +137,51 @@ def http_error(error):
     return fail(error.description, error.code)
 
 
+@app.errorhandler(OperationalError)
+def database_unavailable(error):
+    return fail("The hotel database is temporarily unavailable. Please try again shortly.", 503)
+
+
+@app.get("/live")
+def live():
+    return jsonify(role=ROLE, status="ok")
+
+
 @app.get("/health")
+@app.get("/ready")
 def health():
-    with db.engine.connect() as connection:
-        connection.execute(text("SELECT 1"))
+    try:
+        db.check_ready()
+    except SQLAlchemyError:
+        return fail("The hotel database is not ready.", 503)
     return jsonify(role=ROLE, status="ok")
 
 
 if ROLE == "profile":
+    @app.route("/login", methods=["GET", "POST"])
+    def login():
+        target = workspace_target(request.values.get("next"))
+        if not signer:
+            return redirect(target, code=303)
+        if request.method == "GET" and signed_in():
+            return redirect(target, code=303)
+        if request.method == "POST":
+            if credentials_match(request.form.get("username"), request.form.get("password")):
+                response = redirect(target, code=303)
+                local = urlsplit(request.host_url).hostname in {"localhost", "127.0.0.1", "::1"}
+                response.set_cookie(SESSION_COOKIE, signer.dumps(USER), max_age=SESSION_AGE,
+                                    secure=request.is_secure or not local, httponly=True, samesite="Lax")
+                return response
+            return render_template("login.html", target=target, error="Check your username and password."), 401
+        return render_template("login.html", target=target)
+
+    @app.post("/logout")
+    def logout():
+        response = redirect("/", code=303)
+        response.delete_cookie(SESSION_COOKIE, httponly=True, samesite="Lax",
+                               secure=request.is_secure or urlsplit(request.host_url).hostname not in {"localhost", "127.0.0.1", "::1"})
+        return response
+
     @app.route("/api/profile", methods=["GET", "PUT"])
     def profile():
         if request.method == "GET":
@@ -138,7 +216,7 @@ if ROLE == "profile":
 
     @app.get("/<asset>")
     def assets(asset):
-        return send_from_directory(ROOT / "web", asset)
+        return send_from_directory(ROOT / "web", asset, as_attachment=asset == "classroom-example.csv")
 
 
 if ROLE == "datasets":
@@ -152,7 +230,8 @@ if ROLE == "datasets":
 
     @app.post("/api/datasets/examples/<filename>")
     def import_example(filename):
-        if filename not in {"operations-summer.csv", "city-week.csv", "resort-week.csv", "evaluation-2017.csv"}:
+        if filename not in {"operations-summer.csv", "city-week.csv", "resort-week.csv", "evaluation-2017.csv",
+                            "classroom-example.csv"}:
             raise NotFound("Example not found.")
         raw = (ROOT / "web" / filename).read_bytes()
         key = hashlib.sha256(b"example:" + filename.encode() + b"\0" + raw).hexdigest()[:32]
@@ -241,6 +320,20 @@ if ROLE == "analysis":
     def dashboard():
         overview, _ = analysis_context(payload())
         return jsonify(overview)
+
+    @app.post("/api/analysis/staff-plan")
+    def planning():
+        body = payload()
+        hotel, day = body.get("hotel"), body.get("arrival_date")
+        full_property = body.get("full_property", False)
+        if hotel not in HOTELS or not isinstance(day, str) or type(full_property) is not bool:
+            raise BadRequest("Choose a property, an arrival date and the coverage of your file.")
+        filters = clean_filters(body.get("filters", {}))
+        rows, _ = read_batch(body.get("dataset_id"))
+        try:
+            return jsonify(staff_plan(rows, hotel, iso_day(day, "arrival date"), filters, full_property))
+        except ValueError as exc:
+            raise BadRequest(str(exc)) from None
 
     @app.post("/api/analysis/assistant")
     def assistant_reply():
